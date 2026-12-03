@@ -188,14 +188,14 @@ export async function uploadFile(file, folder = 'uploads', prefix = '', options 
   
   // 5. Local Filesystem handling
   else {
-    const uploadDir = path.join(process.cwd(), `public/uploads/${safeFolder}`);
+    const uploadDir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'uploads', safeFolder);
     
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
+    if (!fs.existsSync(/*turbopackIgnore: true*/ uploadDir)) {
+      fs.mkdirSync(/*turbopackIgnore: true*/ uploadDir, { recursive: true });
     }
 
-    const filePath = path.join(uploadDir, finalFileName);
-    fs.writeFileSync(filePath, buffer);
+    const filePath = path.join(/*turbopackIgnore: true*/ uploadDir, finalFileName);
+    fs.writeFileSync(/*turbopackIgnore: true*/ filePath, buffer);
     
     return `/uploads/${safeFolder}/${finalFileName}`;
   }
@@ -206,7 +206,7 @@ export async function uploadFile(file, folder = 'uploads', prefix = '', options 
  * Stored outside the Next.js public directory to prevent direct unauthenticated access.
  */
 export function getPrivateResumeDir() {
-  return process.env.PRIVATE_RESUME_DIR || path.join(process.cwd(), 'storage', 'resumes');
+  return process.env.PRIVATE_RESUME_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), 'storage', 'resumes');
 }
 
 /**
@@ -272,11 +272,11 @@ export async function uploadResumeFile(file) {
 
   // 5. Save to private storage directory (OUTSIDE public/)
   const privateDir = getPrivateResumeDir();
-  if (!fs.existsSync(privateDir)) {
-    fs.mkdirSync(privateDir, { recursive: true });
+  if (!fs.existsSync(/*turbopackIgnore: true*/ privateDir)) {
+    fs.mkdirSync(/*turbopackIgnore: true*/ privateDir, { recursive: true });
   }
 
-  const targetPath = path.join(privateDir, storageKey);
+  const targetPath = path.join(/*turbopackIgnore: true*/ privateDir, storageKey);
   fs.writeFileSync(targetPath, buffer);
 
   return {
@@ -297,8 +297,8 @@ export async function deletePrivateResume(storageKey) {
 
   try {
     const cleanKey = path.basename(storageKey);
-    const privateDir = path.resolve(getPrivateResumeDir());
-    const targetFilePath = path.resolve(privateDir, cleanKey);
+    const privateDir = path.resolve(/*turbopackIgnore: true*/ getPrivateResumeDir());
+    const targetFilePath = path.resolve(/*turbopackIgnore: true*/ privateDir, cleanKey);
 
     // Prevent Path Traversal
     if (!targetFilePath.startsWith(privateDir)) {
@@ -306,8 +306,8 @@ export async function deletePrivateResume(storageKey) {
       return;
     }
 
-    if (fs.existsSync(targetFilePath)) {
-      fs.unlinkSync(targetFilePath);
+    if (fs.existsSync(/*turbopackIgnore: true*/ targetFilePath)) {
+      fs.unlinkSync(/*turbopackIgnore: true*/ targetFilePath);
     }
   } catch (err) {
     console.error("[Private Storage] Resume deletion error:", err);
@@ -360,8 +360,8 @@ export async function deleteFile(fileUrl) {
   } else {
     try {
       const cleanRelativePath = fileUrl.replace(/^\/+/, '');
-      const uploadsBase = path.resolve(process.cwd(), 'public', 'uploads');
-      const targetFilePath = path.resolve(process.cwd(), 'public', cleanRelativePath);
+      const uploadsBase = path.resolve(/*turbopackIgnore: true*/ process.cwd(), 'public', 'uploads');
+      const targetFilePath = path.resolve(/*turbopackIgnore: true*/ process.cwd(), 'public', cleanRelativePath);
 
       // Prevent Path Traversal attacks
       if (!targetFilePath.startsWith(uploadsBase)) {
@@ -369,8 +369,8 @@ export async function deleteFile(fileUrl) {
         return;
       }
 
-      if (fs.existsSync(targetFilePath)) {
-        fs.unlinkSync(targetFilePath);
+      if (fs.existsSync(/*turbopackIgnore: true*/ targetFilePath)) {
+        fs.unlinkSync(/*turbopackIgnore: true*/ targetFilePath);
       }
     } catch (err) {
       console.error("[Local Disk] Deletion error:", err);

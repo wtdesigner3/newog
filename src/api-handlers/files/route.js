@@ -112,12 +112,12 @@ export async function GET(request) {
         });
     } else {
       source = 'local';
-      const uploadDir = path.join(process.cwd(), 'public/uploads');
+      const uploadDir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'uploads');
       const localFilePaths = getAllLocalFiles(uploadDir);
 
       allFiles = localFilePaths.map(filePath => {
         const stat = fs.statSync(filePath);
-        const relativePath = filePath.replace(path.join(process.cwd(), 'public'), '').replace(/\\/g, '/');
+        const relativePath = filePath.replace(path.join(/*turbopackIgnore: true*/ process.cwd(), 'public'), '').replace(/\\/g, '/');
         const filename = path.basename(filePath);
         const format = path.extname(filePath).replace('.', '').toLowerCase();
         

@@ -15,7 +15,7 @@ const handleUploadAndDeleteOld = async (file, folderName, prefix, oldFilePath) =
 
   // Delete old file if exists and is local
   if (oldFilePath && oldFilePath.startsWith("/uploads/")) {
-    const oldPathFull = path.join(process.cwd(), "public", oldFilePath);
+    const oldPathFull = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", oldFilePath);
     if (fs.existsSync(oldPathFull)) {
       try {
         fs.unlinkSync(oldPathFull);

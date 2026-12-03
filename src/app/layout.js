@@ -1,4 +1,4 @@
-import { Space_Grotesk, Plus_Jakarta_Sans, Montserrat, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import NavigationProgress from "src/components/core/NavigationProgress";
@@ -6,32 +6,36 @@ import ClientTracker from "src/components/core/ClientTracker";
 import { connectDB } from "./lib/config";
 import GlobalSetting from "./models/GlobalSetting";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const spaceGrotesk = localFont({
+  src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
   variable: "--font-heading",
   display: "swap",
-  weight: ["500", "600", "700"],
+  style: "normal",
+  weight: "300 700",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const plusJakartaSans = localFont({
+  src: "../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
   variable: "--font-sans",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  style: "normal",
+  weight: "200 800",
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: "../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2",
   variable: "--font-montserrat",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+  style: "normal",
+  weight: "100 900",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  style: "normal",
+  weight: "100 900",
 });
 
 export async function generateMetadata() {
