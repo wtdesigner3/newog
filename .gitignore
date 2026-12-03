@@ -1,5 +1,11 @@
-# dependencies
-/node_modules
+# ==============================================================================
+# OG Heavy Duty — .gitignore
+# Excludes dependencies, secrets, build caches, logs, dev/test/debug scripts,
+# internal docs, runtime uploads, and unused template assets from Git & VPS.
+# ==============================================================================
+
+# --- 1. Dependencies & Package Managers ---
+/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -8,38 +14,142 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-original
-
-# next.js
+# --- 2. Next.js, Build Outputs & TypeScript Cache ---
 /.next/
 /out/
+/build/
+/dist/
+*.tsbuildinfo
+next-env.d.ts
 
-# production
-/build
-
-# misc
-.DS_Store
+# --- 3. Environment Variables, Secrets & Certificates ---
+.env
+.env.*
+!.env.example
 *.pem
+*.key
+*.cert
+*.crt
 
-# debug
+# --- 4. Logs & Runtime/Linter Caches ---
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.eslintcache
+/logs/
+error_log
 
-# env files
-.env*
-!.env.example
+# --- 5. Testing, Browser Automation & One-Off Utility Scripts ---
+/coverage/
+/tests/
+/scripts/
+/playwright-report/
+/test-results/
+/.playwright/
+edge_profile*/
+edge_cdp_profile*/
 
-# vercel
-.vercel
-
-# uploads / storage
+# --- 6. Runtime User Uploads & Private Storage ---
+# Already-tracked live website assets in /public/uploads/ remain tracked.
+# Untracked local test uploads and runtime VPS uploads are ignored to prevent
+# repo bloat, accidental junk commits, and `git pull` conflicts on VPS.
+/public/uploads/*
 /storage/resumes/*
 !/storage/resumes/.gitkeep
+/backups/
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# --- 7. Unused Template Assets, Draft Logos & Starter Placeholders ---
+/public/next.svg
+/public/globe.svg
+/public/file.svg
+/public/window.svg
+/public/vercel.svg
+/public/jindal-logo.png
+
+/public/images/home1/*
+!/public/images/home1/about-img.jpg
+/public/images/home2/
+/public/images/home3/
+/public/images/home4/
+/public/images/home5/
+/public/images/home6/
+/public/images/innerpages/
+
+/public/images/*.zip
+/public/images/screen.png
+/public/images/istockphoto-*.jpg
+/public/images/header-logo*.svg
+/public/images/footer-logo*.svg
+/public/images/fav-icon*.svg
+/public/images/favicon.jpeg
+/public/images/og-logo-black-clean*.png
+/public/images/og-logo-black-readable*.png
+/public/images/og-logo-dark*.png
+/public/images/og-logo-black.png
+/public/images/og-logo-black-2x.png
+/public/images/og-logo-black-medium.png
+/public/images/og-logo-horizontal-aircare*.png
+/public/images/og-logo-horizontal.png
+/public/images/og-logo-white.png
+/public/images/banner_ac_commercial_new.jpg
+/public/images/banner_ac_industrial_new.jpg
+/public/images/ac-icon.png
+/public/images/blog-st-img*
+/public/images/c-2.png
+/public/images/c-3.png
+/public/images/c-4.png
+/public/images/c-5.png
+/public/images/certificate-1.png
+/public/images/chemicals.png
+/public/images/eng.png
+/public/images/goods.png
+/public/images/m1.webp
+/public/images/m2.webp
+/public/images/newabout.jpg
+/public/images/p-1.jpg
+/public/images/pat1.jpg
+/public/images/pat2.jpg
+/public/images/plug.png
+/public/images/quote.png
+/public/images/quote-b.png
+/public/images/quote-blue.png
+/public/images/quote-black.webp
+/public/images/roll1.*
+/public/images/rollsub1.jpeg
+/public/images/sewing-machine.png
+/public/images/sldie1.jpg
+/public/images/textile.png
+/public/images/white-goods.png
+
+# --- 8. Temp, Backup & Cache Folders ---
+/original/
+/tmp/
+/temp/
+/.cache/
+*.tmp
+*.bak
+*.orig
+*.backup
+
+# --- 9. Internal AI Rules & Legacy/Internal Reference Docs ---
+/.gemini/
+/.claude/
+/AGENTS.md
+/CLAUDE.md
+/mongodb_backend_guide.md
+/seo_audit_and_api_blueprint.md
+
+# --- 10. OS & IDE Metadata ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- 11. Hosting / Deployment Caches ---
+.vercel
