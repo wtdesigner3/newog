@@ -186,12 +186,6 @@ export default function HeroSection({ initialSlide = 0, slides: propSlides }) {
         className="relative z-20 pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-18 px-4 sm:pl-20 md:pl-24 lg:pl-28 pr-4 sm:pr-12 max-w-full overflow-hidden"
       >
         <div key={currentSlide} className="max-w-2xl lg:max-w-3xl">
-          {/* Kicker Pill */}
-          <div className="animate-hero-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/35 text-xs sm:text-[13px] font-bold tracking-wider uppercase text-blue-300 mb-5 sm:mb-6 backdrop-blur-md shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#0f7ae0] animate-pulse" />
-            <span>{slide.kicker || "Heavy-Duty Air Conditioning Systems"}</span>
-          </div>
-
           {/* Heading with drop shadow for crisp readability over visible imagery */}
           <h1 className="animate-hero-heading text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold font-heading tracking-tight leading-[1.15] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] break-words">
             {slide.headingPart1}
