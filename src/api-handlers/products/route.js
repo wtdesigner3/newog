@@ -7,6 +7,7 @@ import { uploadFile, isUploadFile } from "@/lib/upload";
 import { getOGProductFilter, BRAND_KEY_OG, isOGCategory } from "@/lib/dbScope";
 import { invalidateProduct } from "@/lib/cache/cacheInvalidation";
 import { getAllProducts } from "@/lib/services/productService";
+import { sortProductsLowToHigh } from "@/lib/productSort";
 
 /**
  * GET /api/products
@@ -64,17 +65,16 @@ export async function GET(request) {
     }
 
     const query = getOGProductFilter(extraFilter);
-    const total = await Product.countDocuments(query);
-
-    let queryBuilder = Product.find(query)
+    const allMatched = await Product.find(query)
       .populate("category", "name slug shortName")
-      .sort({ sort: 1, createdAt: 1 });
+      .sort({ sort: 1, createdAt: 1 })
+      .lean();
 
-    if (isPaginated) {
-      queryBuilder = queryBuilder.skip(skip).limit(limit);
-    }
-
-    const products = await queryBuilder.lean();
+    const sortedProducts = sortProductsLowToHigh(allMatched);
+    const total = sortedProducts.length;
+    const products = isPaginated
+      ? sortedProducts.slice(skip, skip + limit)
+      : sortedProducts;
 
     if (isPaginated) {
       return Response.json({

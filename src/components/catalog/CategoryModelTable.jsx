@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { Star, ShieldCheck, Cpu, ArrowUpRight } from "lucide-react";
 import { useQuoteModal } from "@/context/QuoteModalContext";
+import { sortProductsLowToHigh } from "@/lib/productSort";
 
 export default function CategoryModelTable({
   models = [],
@@ -13,22 +14,25 @@ export default function CategoryModelTable({
   const { openQuoteModal } = useQuoteModal();
   const [activeTab, setActiveTab] = useState(initialFilter); // 'all' | 'fixed-speed' | 'variable-inverter'
 
-  // Filter models
+  // Sort all models systematically low-to-high by nominal capacity
+  const sortedModels = useMemo(() => sortProductsLowToHigh(models), [models]);
+
+  // Filter models while preserving low-to-high order
   const filteredModels = useMemo(() => {
     if (activeTab === "fixed-speed") {
-      return models.filter((m) =>
+      return sortedModels.filter((m) =>
         m.technology?.toUpperCase().includes("FIXED")
       );
     }
     if (activeTab === "variable-inverter" || activeTab === "variable-speed") {
-      return models.filter(
+      return sortedModels.filter(
         (m) =>
           m.technology?.toUpperCase().includes("VARIABLE") ||
           m.technology?.toUpperCase().includes("INVERTER")
       );
     }
-    return models;
-  }, [models, activeTab]);
+    return sortedModels;
+  }, [sortedModels, activeTab]);
 
   const hasInverter = useMemo(() => {
     return models.some(
@@ -95,7 +99,7 @@ export default function CategoryModelTable({
 
   const normalizeTonnage = (tonnage) => {
     if (!tonnage) return "—";
-    const t = String(tonnage).trim();
+    const t = String(tonnage).trim().replace(/\s+/g, " ");
     if (/ton/i.test(t)) {
       return t.replace(/ton/i, "Ton");
     }

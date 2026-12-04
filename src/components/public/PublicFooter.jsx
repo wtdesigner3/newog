@@ -20,7 +20,15 @@ export default function PublicFooter({ settings = null }) {
   const primaryEmail = settings?.primaryEmail || "info@ogheavyduty.in";
   const address =
     settings?.address || "D-14, Rajan Babu Road, Adarsh Nagar, New Delhi - 110033";
-  const logo = settings?.logoImage || "/images/og-logo.png";
+  const legacyLogoPaths = new Set([
+    "/images/og-logo.png",
+    "/images/og-logo-horizontal.png",
+    "/images/og-logo-horizontal-2x.png",
+    "/images/logo.png",
+    "/uploads/logo.png",
+  ]);
+  const hasCustomLogo = Boolean(settings?.logoImage && !legacyLogoPaths.has(settings.logoImage));
+  const logo = hasCustomLogo ? settings.logoImage : "/images/og-logo-horizontal-white.svg";
   const workingHours = "Mon – Sat: 10:00 AM – 7:30 PM";
 
   const quickLinks = [
@@ -54,10 +62,11 @@ export default function PublicFooter({ settings = null }) {
               <Image
                 src={logo}
                 alt="OG Heavy Duty"
-                width={160}
-                height={48}
-                className="h-9 w-auto object-contain brightness-0 invert"
-                style={{ maxHeight: "36px", width: "auto" }}
+                width={220}
+                height={50}
+                unoptimized
+                className={`h-11 sm:h-12 w-auto object-contain${hasCustomLogo ? " brightness-0 invert" : ""}`}
+                style={{ maxHeight: "48px", width: "auto" }}
               />
             </Link>
 

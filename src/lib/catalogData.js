@@ -7,6 +7,8 @@
  * - 34 Models from official manufacturer specifications
  */
 
+import { sortProductsLowToHigh } from "./productSort.js";
+
 export const VERIFIED_CATEGORIES = [
   // ─── MAIN CATEGORY 1: DOMESTIC AC ──────────────────────────────────────────
   {
@@ -327,7 +329,7 @@ export const RAW_PRODUCTS = [
   { model: "OG-SV24", slug: "og-sv24", tonnage: "2  Ton", starRating: "", technology: "FIXED SPEED SERIES", categorySlug: "light-commercial-ac", subcategorySlug: "survivor-ac", image: "/uploads/products/1648809194_project_1.jpg" },
 ];
 
-export const VERIFIED_PRODUCTS = RAW_PRODUCTS.map(normalizeProduct);
+export const VERIFIED_PRODUCTS = sortProductsLowToHigh(RAW_PRODUCTS.map(normalizeProduct));
 
 export function getCategories() {
   return VERIFIED_CATEGORIES;

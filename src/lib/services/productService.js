@@ -12,6 +12,7 @@ import Product from "../../app/models/Product.js";
 import { getOGProductFilter } from "../dbScope.js";
 import { safeCachedRead } from "../cache/cachedRead.js";
 import { TAG_PRODUCTS, TAG_CATALOG } from "../cache/cacheTags.js";
+import { sortProductsLowToHigh } from "../productSort.js";
 import {
   getAllProducts as getStaticProducts,
   getProductBySlug as getStaticProductBySlug,
@@ -87,7 +88,7 @@ async function _getAllProductsRaw() {
 
         // Even if docs.length === 0 (all OG products are draft/archived),
         // we DO NOT fall back to static data because the DB is populated.
-        return docs.map(normalizeProductDoc);
+        return sortProductsLowToHigh(docs.map(normalizeProductDoc));
       }
     } catch (err) {
       console.warn(`[ProductService] Database read error: ${err.message}. Engaging static fallback.`);
@@ -95,7 +96,7 @@ async function _getAllProductsRaw() {
   }
 
   // Only genuinely unseeded database or offline database engages static fallback
-  return getStaticProducts().map((p) => ({ ...p, source: "fallback" }));
+  return sortProductsLowToHigh(getStaticProducts().map((p) => ({ ...p, source: "fallback" })));
 }
 
 export const getAllProducts = safeCachedRead(
@@ -184,14 +185,14 @@ async function _getProductsByCategoryRaw(categorySlug) {
           .sort({ sort: 1, createdAt: 1 })
           .lean();
 
-        return docs.map(normalizeProductDoc);
+        return sortProductsLowToHigh(docs.map(normalizeProductDoc));
       }
     } catch (err) {
       console.warn(`[ProductService] DB error for category "${categorySlug}": ${err.message}`);
     }
   }
 
-  return getStaticProductsByCategory(categorySlug).map((p) => ({ ...p, source: "fallback" }));
+  return sortProductsLowToHigh(getStaticProductsByCategory(categorySlug).map((p) => ({ ...p, source: "fallback" })));
 }
 
 export const getProductsByCategory = (categorySlug) => {

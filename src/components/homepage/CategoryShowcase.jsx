@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -11,6 +11,7 @@ import {
 import { PageContainer } from "src/components/public";
 import ProductCard from "../catalog/ProductCard";
 import { VERIFIED_PRODUCTS } from "src/lib/catalogData";
+import { sortProductsLowToHigh } from "src/lib/productSort";
 
 export const FILTER_TABS = [
   { id: "all", label: "All Models" },
@@ -74,14 +75,17 @@ export default function CategoryShowcase({ products: propProducts, badge, title,
     }
   };
 
-  const filteredProducts =
-    activeFilter === "all"
-      ? allProducts
-      : allProducts.filter(
-          (p) =>
-            p.categorySlug === activeFilter ||
-            p.subcategorySlug === activeFilter
-        );
+  const filteredProducts = useMemo(() => {
+    const base =
+      activeFilter === "all"
+        ? allProducts
+        : allProducts.filter(
+            (p) =>
+              p.categorySlug === activeFilter ||
+              p.subcategorySlug === activeFilter
+          );
+    return sortProductsLowToHigh(base);
+  }, [allProducts, activeFilter]);
 
   const checkScroll = () => {
     if (!scrollContainerRef.current) return;

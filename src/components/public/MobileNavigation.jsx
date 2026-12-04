@@ -12,7 +12,7 @@ export default function MobileNavigation({
   isOpen,
   onClose,
   navItems = PUBLIC_NAV_ITEMS,
-  logoSrc = "/images/og-logo-black-medium-2x.png",
+  logoSrc = "/images/og-logo-horizontal.svg",
   contactPhone = "011-35727834",
   contactEmail = "info@ogheavyduty.in",
   catalogueUrl = "/uploads/OG Heavy Duty-updated.pdf",
@@ -78,10 +78,11 @@ export default function MobileNavigation({
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-50">
           <Link href="/" onClick={onClose} className="inline-block">
             <Image
-              src="/images/og-logo-horizontal-2x.png"
+              src={logoSrc || "/images/og-logo-horizontal.svg"}
               alt="OG Heavy Duty"
               width={200}
-              height={53}
+              height={46}
+              unoptimized
               className="h-10 sm:h-11 w-auto object-contain"
               priority
             />
