@@ -103,7 +103,7 @@ export const VERIFIED_CATEGORIES = [
         name: "Survivor AC",
         series: [{ slug: "fixed-speed-series", name: "Fixed speed series" }],
         description: "Extreme high-ambient industrial heavy-duty air conditioning units engineered for harsh, dusty industrial factory floors.",
-        image: "/uploads/products/1648809194_project_1.jpg",
+        image: "/images/product_survivor_ac.jpg",
       },
     ],
     features: [
@@ -240,7 +240,7 @@ export const VERIFIED_CATEGORIES = [
     tagline: "Rugged Heavy-Duty Cooling for Extreme Harsh Environments",
     description: "Specialized extreme-ambient industrial climate control units featuring oversized outdoor heat exchangers and 20-micron heavy dust filtration.",
     bannerImage: "/uploads/breadcrumb/1648815844_download.jpg",
-    image: "/uploads/products/1648809194_project_1.jpg",
+    image: "/images/product_survivor_ac.jpg",
     isGif: false,
     tonnageRange: "2.0 Ton",
     subcategories: [
@@ -326,7 +326,7 @@ export const RAW_PRODUCTS = [
   { model: "OG-60FCC", slug: "og-60fcc", tonnage: "5 Ton", starRating: "", technology: "FIXED SPEED SERIES", categorySlug: "light-commercial-ac", subcategorySlug: "floor-standing-ac", image: "/uploads/products/1675757454_og-48fcc.jpg" },
 
   // ─── 7. SURVIVOR AC (1 model) ───────────────────────────────────────────────
-  { model: "OG-SV24", slug: "og-sv24", tonnage: "2  Ton", starRating: "", technology: "FIXED SPEED SERIES", categorySlug: "light-commercial-ac", subcategorySlug: "survivor-ac", image: "/uploads/products/1648809194_project_1.jpg" },
+  { model: "OG-SV24", slug: "og-sv24", tonnage: "2  Ton", starRating: "", technology: "FIXED SPEED SERIES", categorySlug: "light-commercial-ac", subcategorySlug: "survivor-ac", image: "/images/product_survivor_ac.jpg" },
 ];
 
 export const VERIFIED_PRODUCTS = sortProductsLowToHigh(RAW_PRODUCTS.map(normalizeProduct));

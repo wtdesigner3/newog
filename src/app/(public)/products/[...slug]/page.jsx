@@ -25,9 +25,9 @@ const SUBCATEGORY_BANNER_MAP = {
   "window-ac": "/images/banner_window_ac_horizontal.jpg",
   "split-ac": "/images/banner_split_ac_horizontal.jpg",
   "four-way-cassette-ac": "/images/banner_cassette_ac_horizontal.jpg",
-  "one-way-cassette-ac": "/images/banner_cassette_ac_horizontal.jpg",
+  "one-way-cassette-ac": "/images/banner_one_way_cassette_ac_horizontal.jpg",
   "ductable-ac": "/images/banner_ductable_ac_horizontal.jpg",
-  "floor-standing-ac": "/images/banner_ac_tower_new.jpg",
+  "floor-standing-ac": "/images/banner_floor_standing_ac.jpg",
   "survivor-ac": "/images/banner_survivor_ac_horizontal.jpg",
   "domestic-ac": "/images/banner_split_ac_horizontal.jpg",
   "light-commercial-ac": "/images/banner_cassette_ac_horizontal.jpg",
@@ -35,8 +35,8 @@ const SUBCATEGORY_BANNER_MAP = {
 
 /**
  * Custom object-position for each subcategory/category banner to guarantee
- * that air conditioning units mounted near ceilings or high walls are 100% visible
- * without any cropping.
+ * that air conditioning units mounted near ceilings, high walls, or floor areas
+ * are 100% visible without any cropping.
  */
 const SUBCATEGORY_POSITION_MAP = {
   "split-ac": "center top",
@@ -44,7 +44,7 @@ const SUBCATEGORY_POSITION_MAP = {
   "one-way-cassette-ac": "center top",
   "window-ac": "center center",
   "ductable-ac": "center center",
-  "floor-standing-ac": "center center",
+  "floor-standing-ac": "center 30%",
   "survivor-ac": "center center",
   "domestic-ac": "center top",
   "light-commercial-ac": "center top",
@@ -56,6 +56,32 @@ function getBannerImage(slug) {
 
 function getBannerPosition(slug) {
   return SUBCATEGORY_POSITION_MAP[slug] || "center center";
+}
+
+/**
+ * Renders the wide horizontal product/category showcase banner directly above the model table
+ * with consistent height across all product pages and custom object-position framing.
+ */
+function ProductShowcaseBanner({ slug, alt }) {
+  const bannerImage = getBannerImage(slug);
+  const bannerPosition = getBannerPosition(slug);
+
+  return (
+    <section className="relative w-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.06)] bg-[#061129]">
+      <div className="relative w-full h-[280px] sm:h-[380px] md:h-[440px] lg:h-[480px] overflow-hidden">
+        <Image
+          src={bannerImage}
+          alt={alt}
+          fill
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          priority
+          unoptimized={true}
+          className="object-cover"
+          style={{ objectPosition: bannerPosition }}
+        />
+      </div>
+    </section>
+  );
 }
 
 /**
@@ -247,9 +273,6 @@ async function renderSubcategoryView(
   const parentSlug =
     parentCategory?.slug || subcategory.parentCategorySlug || "domestic-ac";
 
-  const bannerImage = getBannerImage(subcategory.slug);
-  const bannerPosition = getBannerPosition(subcategory.slug);
-
   const breadcrumbItems = [
     { label: "Home", href: "/" },
     { label: parentName, href: `/products/${parentSlug}` },
@@ -294,20 +317,7 @@ async function renderSubcategoryView(
 
       <PageContainer className="py-[40px] sm:py-[50px] space-y-8 sm:space-y-10">
         {/* ── 1. HORIZONTAL IMAGE BANNER SECTION (BEFORE TABLE - PURE CLEAN IMAGE) ── */}
-        <section className="relative w-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.06)] bg-[#061129]">
-          <div className="relative w-full h-[280px] sm:h-[380px] md:h-[440px] lg:h-[480px] overflow-hidden">
-            <Image
-              src={bannerImage}
-              alt={subcategory.name}
-              fill
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              priority
-              unoptimized={true}
-              className="object-cover"
-              style={{ objectPosition: bannerPosition }}
-            />
-          </div>
-        </section>
+        <ProductShowcaseBanner slug={subcategory.slug} alt={subcategory.name} />
 
         {/* ── 2. TECHNICAL SPECIFICATIONS & MODEL COMPARISON TABLE ── */}
         <section id="specifications-matrix" className="scroll-mt-24">
@@ -374,8 +384,6 @@ async function renderMainCategoryView(
   );
 
   const subSlug = selectedSub?.slug || category.slug;
-  const bannerImage = getBannerImage(subSlug);
-  const bannerPosition = getBannerPosition(subSlug);
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -414,20 +422,7 @@ async function renderMainCategoryView(
         </div>
 
         {/* ── Horizontal Banner Image for Selected Subcategory (PURE CLEAN IMAGE) ── */}
-        <section className="relative w-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.06)] bg-[#061129]">
-          <div className="relative w-full h-[280px] sm:h-[380px] md:h-[440px] lg:h-[480px] overflow-hidden">
-            <Image
-              src={bannerImage}
-              alt={selectedSub?.name || category.name}
-              fill
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              priority
-              unoptimized={true}
-              className="object-cover"
-              style={{ objectPosition: bannerPosition }}
-            />
-          </div>
-        </section>
+        <ProductShowcaseBanner slug={subSlug} alt={selectedSub?.name || category.name} />
 
         {/* Selected Subcategory Specifications Table */}
         <section id="specifications-matrix" className="scroll-mt-24">
@@ -452,8 +447,6 @@ async function renderProductDetailView(product) {
   );
 
   const subSlug = product.subcategorySlug || product.categorySlug;
-  const bannerImage = getBannerImage(subSlug);
-  const bannerPosition = getBannerPosition(subSlug);
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -488,20 +481,7 @@ async function renderProductDetailView(product) {
 
       <PageContainer className="py-[40px] sm:py-[50px] space-y-8">
         {/* Horizontal Banner Section for Product Category (PURE CLEAN IMAGE) ── */}
-        <section className="relative w-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.06)] bg-[#061129]">
-          <div className="relative w-full h-[280px] sm:h-[380px] md:h-[440px] lg:h-[480px] overflow-hidden">
-            <Image
-              src={bannerImage}
-              alt={product.model}
-              fill
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              priority
-              unoptimized={true}
-              className="object-cover"
-              style={{ objectPosition: bannerPosition }}
-            />
-          </div>
-        </section>
+        <ProductShowcaseBanner slug={subSlug} alt={product.model} />
 
         {/* Specifications & Comparison Table for the series */}
         <section id="specifications-matrix" className="scroll-mt-24">

@@ -179,9 +179,6 @@ export default function CategoryModelTable({
                 Compressor / Technology
               </th>
               <th className="py-3 px-5 text-[11px] font-bold uppercase tracking-wider font-mono hidden lg:table-cell">
-                Condenser Coil
-              </th>
-              <th className="py-3 px-5 text-[11px] font-bold uppercase tracking-wider font-mono hidden lg:table-cell">
                 Ambient Duty
               </th>
               <th className="py-3 px-5 text-right text-[11px] font-bold uppercase tracking-wider font-mono">
@@ -229,11 +226,6 @@ export default function CategoryModelTable({
                       />
                       <span>{item.technology}</span>
                     </div>
-                  </td>
-
-                  {/* Condenser Coil */}
-                  <td className="py-3.5 px-5 text-xs text-slate-600 hidden lg:table-cell font-medium">
-                    100% Grooved Cu
                   </td>
 
                   {/* Ambient Duty */}
