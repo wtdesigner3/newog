@@ -43,7 +43,7 @@ const SUBCATEGORY_POSITION_MAP = {
   "four-way-cassette-ac": "center top",
   "one-way-cassette-ac": "center top",
   "window-ac": "center center",
-  "ductable-ac": "center center",
+  "ductable-ac": "center top",
   "floor-standing-ac": "center 30%",
   "survivor-ac": "center center",
   "domestic-ac": "center top",
