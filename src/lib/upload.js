@@ -186,8 +186,15 @@ export async function uploadFile(file, folder = 'uploads', prefix = '', options 
     });
   } 
   
-  // 5. Local Filesystem handling
+  // 5. Local Filesystem handling (development / non-serverless only)
   else {
+    if (process.env.VERCEL === '1' || process.env.VERCEL_ENV) {
+      const err = new Error("Cloud storage is required in serverless production. Set USE_CLOUD_STORAGE=true and CLOUDINARY_* environment variables in Vercel.");
+      err.statusCode = 503;
+      err.code = 'STORAGE_NOT_CONFIGURED';
+      throw err;
+    }
+
     const uploadDir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'uploads', safeFolder);
     
     if (!fs.existsSync(/*turbopackIgnore: true*/ uploadDir)) {
