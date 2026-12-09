@@ -9,19 +9,16 @@ import HomeExtra from "../models/HomeExtra";
 import Milestone from "../models/Milestone";
 import Cta from "../models/Cta";
 import Othercta from "../models/Othercta";
-import Testimonial from "../models/Testimonial";
-import { getAllProducts } from "src/lib/services/productService";
 import {
   HeroSection,
   CompanyIntro,
   MilestonesStrip,
-  CategoryShowcase,
   EngineeringDifferentiators,
   ClienteleShowcase,
-  TestimonialSection,
   BlogSection,
   EnquiryCta,
 } from "src/components/homepage";
+import { EngineeringCallout } from "src/components/homepage/EngineeringDifferentiators";
 
 // ISR: revalidate homepage cache every 5 minutes (300 seconds)
 export const revalidate = 300;
@@ -267,24 +264,20 @@ export default async function HomePage(props) {
     homeAboutData,
     whyChooseData,
     clientWorkData,
-    productsData,
     homeExtraData,
     milestonesData,
     engineeringCalloutData,
     leadCtaData,
-    testimonialsData,
   ] = await Promise.all([
     getHomeSeo(),
     getBanners(),
     getHomeAbout(),
     getWhyChoose(),
     getClientWork(),
-    getAllProducts().catch(() => []),
     getHomeExtra(),
     getMilestones(),
     getEngineeringCallout(),
     getLeadCta(),
-    getTestimonials(),
   ]);
 
   // JSON-LD structured data for commercial air conditioning manufacturer
@@ -355,12 +348,12 @@ export default async function HomePage(props) {
       {/* ─── 3. MILESTONES STRIP: 3 Core Engineered Milestones (Dark Blueprint) ─── */}
       <MilestonesStrip items={milestonesData} />
 
-      {/* ─── 4. CATEGORY SHOWCASE: 6 Core Heavy Duty Cooling Classifications (Light Slate) ─── */}
-      <CategoryShowcase
-        products={productsData}
-        badge={homeExtraData?.product_badge}
-        title={homeExtraData?.product_title}
-        subtitle={homeExtraData?.product_subtitle}
+      {/* ─── 4. ENGINEERING DIFFERENTIATORS: 6 Compact Technical Pillars (Crisp White) ─── */}
+      <EngineeringDifferentiators
+        items={whyChooseData}
+        badge={homeExtraData?.choose_badge}
+        title={homeExtraData?.choose_title}
+        subtitle={homeExtraData?.choose_subtitle}
       />
 
       {/* ─── 5. CLIENTELE SHOWCASE: Dual-Row Marquee Carousel (Dark Blueprint) ─── */}
@@ -371,17 +364,8 @@ export default async function HomePage(props) {
         subtitle={homeExtraData?.work_subtitle}
       />
 
-      {/* ─── 6. ENGINEERING DIFFERENTIATORS: 6 Compact Technical Pillars (Crisp White) ─── */}
-      <EngineeringDifferentiators
-        items={whyChooseData}
-        badge={homeExtraData?.choose_badge}
-        title={homeExtraData?.choose_title}
-        subtitle={homeExtraData?.choose_subtitle}
-        callout={engineeringCalloutData}
-      />
-
-      {/* ─── 7. TESTIMONIALS: Verified Commercial Facility Experiences ─── */}
-      <TestimonialSection items={testimonialsData} />
+      {/* ─── 6. ENGINEERING CALLOUT: Technical Support Strip ─── */}
+      <EngineeringCallout callout={engineeringCalloutData} />
 
       {/* ─── 8. BLOGS: Latest Air Conditioning Engineering Articles & Guides ─── */}
       <BlogSection

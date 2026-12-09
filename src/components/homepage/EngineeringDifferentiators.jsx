@@ -66,7 +66,44 @@ export const ENGINEERING_PILLARS = [
   },
 ];
 
-export default function EngineeringDifferentiators({ items: propItems, badge, title, subtitle, callout = null }) {
+export function EngineeringCallout({ callout = null }) {
+  return (
+    <section className="py-10 sm:py-12 bg-slate-50">
+      <PageContainer size="wide">
+        <div className="rounded-2xl bg-[#0B132B] p-6 sm:p-8 text-white border border-slate-800 relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Blueprint background grid */}
+          <div className="absolute inset-0 bg-ac-blueprint-dark opacity-40 pointer-events-none" />
+          <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-500/15 rounded-full blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 space-y-1.5 text-center md:text-left">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-400 mb-1">
+              <Fan className="w-3.5 h-3.5 animate-fan-slow text-blue-400" />
+              <span>{callout?.badge || "ENGINEERING & TECHNICAL SUPPORT"}</span>
+            </div>
+            <h4 className="text-xl sm:text-2xl font-bold tracking-tight">
+              {callout?.title || "Require custom institutional air conditioning specifications?"}
+            </h4>
+            <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
+              {callout?.content || "Our engineering desk assists MEP consultants, architects, and facilities managers with heat load calculations, static pressure sizing, and duct equipment layouts."}
+            </p>
+          </div>
+
+          <PrimaryButton
+            href={callout?.buttonUrl || "/contact-us"}
+            variant="primary"
+            size="md"
+            icon={true}
+            className="relative z-10 shrink-0 whitespace-nowrap shadow-lg shadow-blue-500/25"
+          >
+            {callout?.buttonText || "Consult Engineering Desk"}
+          </PrimaryButton>
+        </div>
+      </PageContainer>
+    </section>
+  );
+}
+
+export default function EngineeringDifferentiators({ items: propItems, badge, title, subtitle }) {
   const pillars = (propItems && propItems.length > 0) ? propItems : ENGINEERING_PILLARS;
 
   return (
@@ -157,36 +194,6 @@ export default function EngineeringDifferentiators({ items: propItems, badge, ti
               </div>
             );
           })}
-        </div>
-
-        {/* Technical Callout Banner */}
-        <div className="mt-10 sm:mt-12 rounded-2xl bg-[#0B132B] p-6 sm:p-8 text-white border border-slate-800 relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Blueprint background grid */}
-          <div className="absolute inset-0 bg-ac-blueprint-dark opacity-40 pointer-events-none" />
-          <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-500/15 rounded-full blur-2xl pointer-events-none" />
-
-          <div className="relative z-10 space-y-1.5 text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-400 mb-1">
-              <Fan className="w-3.5 h-3.5 animate-fan-slow text-blue-400" />
-              <span>{callout?.badge || "ENGINEERING & TECHNICAL SUPPORT"}</span>
-            </div>
-            <h4 className="text-xl sm:text-2xl font-bold tracking-tight">
-              {callout?.title || "Require custom institutional air conditioning specifications?"}
-            </h4>
-            <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-              {callout?.content || "Our engineering desk assists MEP consultants, architects, and facilities managers with heat load calculations, static pressure sizing, and duct equipment layouts."}
-            </p>
-          </div>
-
-          <PrimaryButton
-            href={callout?.buttonUrl || "/contact-us"}
-            variant="primary"
-            size="md"
-            icon={true}
-            className="relative z-10 shrink-0 whitespace-nowrap shadow-lg shadow-blue-500/25"
-          >
-            {callout?.buttonText || "Consult Engineering Desk"}
-          </PrimaryButton>
         </div>
       </PageContainer>
     </section>

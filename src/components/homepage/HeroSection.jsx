@@ -6,23 +6,16 @@ import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  ThermometerSnowflake,
-  Wind,
-  Layers,
-  ArrowRight,
-  Download,
 } from "lucide-react";
-import { PageContainer, PrimaryButton, SecondaryButton } from "src/components/public";
 
 export const SLIDES = [
   {
     id: "residential-modern-cooling",
     image: "/images/banner_application_residence.jpg",
-    kicker: "Residential & Modern Home Climate Control",
-    headingPart1: "Whisper-Quiet ",
-    headingHighlight: "Precision Cooling",
-    headingPart2: " for Luxury Residences",
+    kicker: "Residential Series",
+    headingPart1: "Precision Cooling ",
+    headingHighlight: "For Modern Homes",
+    headingPart2: "",
     description:
       "High-efficiency inverter split air conditioners engineered with 100% inner-grooved copper coils and whisper-quiet airflow for luxury residences, apartments, and modern homes.",
     primaryCta: { label: "Explore Domestic AC", href: "/products/domestic-ac" },
@@ -32,10 +25,10 @@ export const SLIDES = [
   {
     id: "restaurant-hospitality-cooling",
     image: "/images/banner_application_restaurant.jpg",
-    kicker: "Restaurant & Cafe Climate Control",
-    headingPart1: "Architectural ",
-    headingHighlight: "Silent Comfort",
-    headingPart2: " for Fine-Dining Spaces",
+    kicker: "Hospitality Series",
+    headingPart1: "Silent Comfort ",
+    headingHighlight: "For Fine Dining",
+    headingPart2: "",
     description:
       "Sleek ceiling cassette units and concealed ductable systems engineered for uniform air distribution and silent comfort in restaurants, cafes, and hospitality spaces.",
     primaryCta: { label: "Explore Commercial AC", href: "/products/light-commercial-ac" },
@@ -45,10 +38,10 @@ export const SLIDES = [
   {
     id: "banquet-auditorium-cooling",
     image: "/images/banner_application_banquet.jpg",
-    kicker: "Banquet Hall & Event Venues",
-    headingPart1: "High-Throw ",
-    headingHighlight: "Heavy-Duty Cooling",
-    headingPart2: " for Grand Auditoriums",
+    kicker: "High-Capacity Series",
+    headingPart1: "Heavy-Duty Cooling ",
+    headingHighlight: "For Grand Venues",
+    headingPart2: "",
     description:
       "Vertical high-tonnage floor-standing tower units and high-capacity cassette systems delivering powerful long-distance air throw for high-density public venues, ballrooms, and auditoriums.",
     primaryCta: { label: "Explore Tower AC", href: "/products/light-commercial-ac/floor-standing-ac" },
@@ -58,10 +51,10 @@ export const SLIDES = [
   {
     id: "commercial-corporate-cassette",
     image: "/images/banner_cassette_ac_horizontal.jpg",
-    kicker: "Corporate Offices & Commercial Hubs",
-    headingPart1: "Uniform 360° ",
-    headingHighlight: "Ceiling Cassette",
-    headingPart2: " Climate Systems",
+    kicker: "Commercial Series",
+    headingPart1: "360° Ceiling ",
+    headingHighlight: "Cassette Systems",
+    headingPart2: "",
     description:
       "High-efficiency four-way ceiling cassettes with built-in drain pump and 100% copper coils engineered for corporate headquarters, offices, and institutions.",
     primaryCta: { label: "Explore Cassette AC", href: "/products/light-commercial-ac/four-way-cassette-ac" },
@@ -71,10 +64,10 @@ export const SLIDES = [
   {
     id: "industrial-extreme-duty",
     image: "/images/banner_survivor_ac_horizontal.jpg",
-    kicker: "Extreme Ambient Industrial Duty",
-    headingPart1: "Continuous Pull-Down ",
-    headingHighlight: "Cooling up to 52°C",
-    headingPart2: " for Harsh Environments",
+    kicker: "Industrial Duty",
+    headingPart1: "Extreme Cooling ",
+    headingHighlight: "Up To 52°C",
+    headingPart2: "",
     description:
       "Heavy-gauge reinforced industrial packaged air conditioners built with anti-corrosion protection and heavy copper heat exchangers for uninterrupted operation under extreme tropical heat.",
     primaryCta: { label: "Explore Survivor AC", href: "/products/light-commercial-ac/survivor-ac" },
@@ -161,94 +154,69 @@ export default function HeroSection({ initialSlide = 0, slides: propSlides }) {
             >
               <Image
                 src={s.image}
-                alt={(s.headingPart1 || "") + (s.headingHighlight || "") + (s.headingPart2 || "")}
+                alt={s.alt || s.title || ((s.headingPart1 || "") + (s.headingHighlight || "") + (s.headingPart2 || "")) || "OG Heavy Duty Banner"}
                 fill
                 priority={true}
                 unoptimized={true}
                 decoding="sync"
-                className={`object-cover object-center ${
-                  isActive ? "animate-kenburns" : "scale-100"
-                }`}
+                className={`object-cover object-center ${isActive ? "animate-kenburns" : "scale-100"
+                  }`}
                 sizes="100vw"
               />
-
-              {/* Reduced overlay gradient: left-side reading scrim, right side open & clearly visible */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#070D1F]/80 via-[#070D1F]/40 to-transparent pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F]/45 via-transparent to-transparent pointer-events-none" />
+              {/* Subtle bottom-only gradient scrim so 85%+ of the image stays completely unobstructed */}
+              <div className="absolute inset-x-0 bottom-0 h-56 sm:h-64 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
             </div>
           );
         })}
       </div>
 
-      {/* Main Slide Content: Generous left padding to keep clear from edge & arrows */}
-      <PageContainer
-        size="wide"
-        className="relative z-20 pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-18 px-4 sm:pl-20 md:pl-24 lg:pl-28 pr-4 sm:pr-12 max-w-full overflow-hidden"
-      >
-        <div key={currentSlide} className="max-w-2xl lg:max-w-3xl">
-          {/* Heading with drop shadow for crisp readability over visible imagery */}
-          <h1 className="animate-hero-heading text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold font-heading tracking-tight leading-[1.15] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] break-words">
-            {slide.headingPart1}
-            {slide.headingHighlight && (
-              <span className="text-[#0f7ae0] drop-shadow-[0_2px_12px_rgba(15,122,224,0.4)]">
-                {" " + slide.headingHighlight}
+      {/* Minimal Bottom-Anchored Editorial Content */}
+      <div className="relative z-20 mt-auto w-full px-5 sm:px-10 lg:px-14 pb-12 sm:pb-14 pt-6 pointer-events-none">
+        <div
+          key={currentSlide}
+          className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8"
+        >
+          {/* Bottom-Left: Kicker + Title */}
+          <div className="max-w-2xl pointer-events-auto">
+            {(slide.kicker) && (
+              <p className="animate-hero-desc text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-white/85 mb-2 drop-shadow-sm">
+                {slide.kicker}
+              </p>
+            )}
+            <h1 className="animate-hero-heading text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-extrabold font-heading uppercase tracking-tight leading-[1.08] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+              {(() => {
+                const rawTitle =
+                  slide.title ||
+                  [slide.headingPart1, slide.headingHighlight, slide.headingPart2]
+                    .filter(Boolean)
+                    .join(" ")
+                    .trim();
+                const words = rawTitle.split(/\s+/);
+                if (words.length <= 6) return rawTitle;
+                const forIdx = words.findIndex((w, idx) => idx >= 3 && w.toLowerCase() === "for");
+                return (forIdx > 0 ? words.slice(0, forIdx) : words.slice(0, 6)).join(" ");
+              })()}
+            </h1>
+          </div>
+
+          {/* Bottom-Right: Short Label + Single Crisp White CTA */}
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 pointer-events-auto shrink-0">
+            {(slide.badge || slide.subtitle) && (
+              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-white/85 md:text-right max-w-[220px] leading-relaxed">
+                {slide.badge || slide.subtitle}
               </span>
             )}
-            {slide.headingPart2 && (" " + slide.headingPart2)}
-          </h1>
-
-          {/* Subtitle with drop shadow */}
-          <p className="animate-hero-desc mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-slate-100 leading-relaxed font-sans max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
-            {slide.description}
-          </p>
-
-          {/* Call To Action Buttons */}
-          <div className="animate-hero-cta mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 max-w-md sm:max-w-none">
-            {slide.primaryCta && (
-              <PrimaryButton
-                href={slide.primaryCta.href}
-                variant="primary"
-                size="lg"
-                icon={true}
-                className="shadow-xl shadow-blue-950/60 text-sm sm:text-base font-bold justify-center px-6 py-3 sm:py-3.5"
+            {(slide.primaryCta?.href || slide.url) && (
+              <Link
+                href={slide.primaryCta?.href || slide.url}
+                className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white text-slate-950 hover:bg-slate-100 font-bold text-xs uppercase tracking-[0.14em] shadow-lg transition-all duration-200 whitespace-nowrap"
               >
-                {slide.primaryCta.label}
-              </PrimaryButton>
+                {slide.primaryCta?.label || slide.buttonText || "Explore"}
+              </Link>
             )}
-
-            {slide.secondaryCta && (
-              slide.secondaryCta.isDownload ? (
-                <a
-                  href={slide.secondaryCta.href}
-                  download
-                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition-all duration-200 backdrop-blur-md shadow-md text-center"
-                >
-                  <span>{slide.secondaryCta.label}</span>
-                  <Download size={18} className="text-[#0f7ae0]" />
-                </a>
-              ) : (
-                <SecondaryButton
-                  href={slide.secondaryCta.href}
-                  variant="white"
-                  size="lg"
-                  icon={true}
-                  className="justify-center text-sm sm:text-base font-bold px-5 sm:px-6 py-3 sm:py-3.5"
-                >
-                  {slide.secondaryCta.label}
-                </SecondaryButton>
-              )
-            )}
-          </div>
-
-          {/* Quality Badge Pill */}
-          <div className="animate-hero-badge mt-7 sm:mt-8 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-lg bg-black/40 border border-white/15 text-xs sm:text-[13px] text-slate-200 backdrop-blur-md shadow-sm max-w-full">
-            <ShieldCheck size={16} className="text-[#0f7ae0]" />
-            <span className="font-semibold">{slide.badge || "100% Inner-Grooved Copper"}</span>
-            <span className="text-slate-400">•</span>
-            <span className="text-slate-300">Commercial & Industrial Support</span>
           </div>
         </div>
-      </PageContainer>
+      </div>
 
       {/* Navigation Arrows: Hidden on small mobile to give 100% clean view, visible from sm up with safe margins */}
       <div className="hidden sm:flex absolute inset-y-0 left-3 sm:left-5 lg:left-6 right-3 sm:right-5 lg:right-6 z-30 items-center justify-between pointer-events-none">

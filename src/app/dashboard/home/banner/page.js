@@ -319,31 +319,33 @@ export default function BannerPage() {
           <form onSubmit={handleSave} className="space-y-6 mt-4">
             <div className="space-y-6">
               <FloatingInput
-                label="Pill Tagline / Kicker Badge"
+                label="Kicker / Eyebrow (Bottom Left)"
                 value={form.kicker || ''}
                 onChange={e => setForm({...form, kicker: e.target.value})}
-                placeholder="e.g. Commercial & Corporate Climate Control"
-                rightElement={<AIAssistantButton context="Homepage Hero Banner Tagline Pill" field="Hero Kicker Badge" onGenerate={(val) => setForm({...form, kicker: val})} />}
+                placeholder="e.g. 2026–27 EDITION"
+                rightElement={<AIAssistantButton context="Homepage Hero Banner Kicker" field="Short Uppercase Kicker" onGenerate={(val) => setForm({...form, kicker: val})} />}
               />
               <FloatingInput
-                label="Banner Title *"
-                required
+                label="Banner Title (Bottom Left)"
                 value={form.title}
                 onChange={e => setForm({...form, title: e.target.value})}
-                rightElement={<AIAssistantButton context="Homepage Hero Banner" field="Catchy Banner Title" onGenerate={(val) => setForm({...form, title: val})} />}
+                placeholder="e.g. PRECISION COOLING FOR LUXURY RESIDENCES"
+                rightElement={<AIAssistantButton context="Homepage Hero Banner" field="Short Bold Banner Title" onGenerate={(val) => setForm({...form, title: val})} />}
               />
               <FloatingInput
-                label="Subtitle"
+                label="Short Label (Bottom Right)"
                 value={form.subtitle}
                 onChange={e => setForm({...form, subtitle: e.target.value})}
-                rightElement={<AIAssistantButton context={form.title || 'Homepage Hero Banner'} field="Engaging Subtitle" onGenerate={(val) => setForm({...form, subtitle: val})} />}
+                placeholder="e.g. 100% INNER-GROOVED COPPER"
+                rightElement={<AIAssistantButton context={form.title || 'Homepage Hero Banner'} field="Short 3-5 Word Label" onGenerate={(val) => setForm({...form, subtitle: val})} />}
               />
               <div className="grid grid-cols-2 gap-4">
                 <FloatingInput
                   label="Button Text"
                   value={form.buttonText}
                   onChange={e => setForm({...form, buttonText: e.target.value})}
-                  rightElement={<AIAssistantButton context={form.title || 'Hero Banner'} field="Actionable Button Text" onGenerate={(val) => setForm({...form, buttonText: val})} />}
+                  placeholder="e.g. EXPLORE"
+                  rightElement={<AIAssistantButton context={form.title || 'Hero Banner'} field="Short Button Text" onGenerate={(val) => setForm({...form, buttonText: val})} />}
                 />
                 <FloatingInput
                   label="Button URL"
@@ -352,7 +354,7 @@ export default function BannerPage() {
                   icon={<LinkIcon className="w-4 h-4" />}
                 />
               </div>
-              
+
               <div className="border border-input/60 rounded-xl p-4 bg-muted/10 space-y-4">
                 <label className="text-sm font-semibold text-slate-200 block">Banner Image</label>
                 <p className="text-[11px] text-slate-400">Recommended: 1920×680px JPG/PNG</p>
