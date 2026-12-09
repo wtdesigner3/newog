@@ -14,7 +14,8 @@ export const PUBLIC_NAV_ITEMS = [
   { label: "Home", href: "/" },
   {
     label: "Domestic AC",
-    href: "/products/domestic-ac",
+    slug: "domestic-ac",
+    href: "#",
     children: [
       {
         label: "Window AC",
@@ -28,7 +29,8 @@ export const PUBLIC_NAV_ITEMS = [
   },
   {
     label: "Light Commercial AC",
-    href: "/products/light-commercial-ac",
+    slug: "light-commercial-ac",
+    href: "#",
     children: [
       {
         label: "Four Way Cassette AC",

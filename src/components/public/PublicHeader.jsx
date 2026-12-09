@@ -4,13 +4,14 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, ArrowRight } from "lucide-react";
-import DesktopNavigation from "./DesktopNavigation";
+import DesktopNavigation, { PUBLIC_NAV_ITEMS } from "./DesktopNavigation";
 import MobileNavigation from "./MobileNavigation";
 import { useQuoteModal } from "@/context/QuoteModalContext";
 
 export default function PublicHeader({
   settings = null,
   logoSrc = "/images/og-logo-horizontal.svg",
+  navItems = PUBLIC_NAV_ITEMS,
 }) {
   const { openQuoteModal } = useQuoteModal();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -61,7 +62,7 @@ export default function PublicHeader({
           </Link>
 
           {/* Center Desktop Navigation - 6 Primary Links with Enhanced Font Size */}
-          <DesktopNavigation />
+          <DesktopNavigation navItems={navItems} />
 
           {/* Right Action Controls */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -97,6 +98,7 @@ export default function PublicHeader({
         contactPhone={primaryPhone}
         contactEmail={primaryEmail}
         catalogueUrl={catalogueUrl}
+        navItems={navItems}
       />
     </>
   );

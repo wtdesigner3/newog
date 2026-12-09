@@ -1,7 +1,9 @@
 import Script from "next/script";
 import { connectDB } from "src/app/lib/config";
 import GlobalSetting from "src/app/models/GlobalSetting";
+import Category from "src/app/models/Category";
 import PublicHeader from "src/components/public/PublicHeader";
+import { PUBLIC_NAV_ITEMS } from "src/components/public/DesktopNavigation";
 import PublicFooter from "src/components/public/PublicFooter";
 import { QuoteModalProvider } from "src/context/QuoteModalContext";
 
@@ -47,11 +49,48 @@ export async function generateMetadata() {
 
 export default async function PublicLayout({ children }) {
   let globalSettings = null;
+  let navItems = PUBLIC_NAV_ITEMS;
 
   try {
     const settings = await fetchGlobalSettingsFast();
     if (settings) {
       globalSettings = JSON.parse(JSON.stringify(settings));
+    }
+
+    await connectDB();
+    const activeCategories = await Category.find({
+      status: "published",
+      isActive: { $ne: false },
+    })
+      .sort({ sort: 1, name: 1 })
+      .lean();
+
+    if (activeCategories && activeCategories.length > 0) {
+      const activeBySlug = new Map(activeCategories.map((c) => [c.slug, c]));
+      navItems = PUBLIC_NAV_ITEMS.map((item) => {
+        if (!item.children) return item;
+        const parentSlug = item.slug || item.href.split("/").filter(Boolean).pop();
+        const parentCat = activeBySlug.get(parentSlug);
+        if (!parentCat) return null;
+
+        const disabledSubSlugs = new Set(
+          (Array.isArray(parentCat.subcategories) ? parentCat.subcategories : [])
+            .filter(
+              (sub) =>
+                sub &&
+                (sub.isActive === false ||
+                  sub.status === "draft" ||
+                  sub.status === "archived")
+            )
+            .map((sub) => sub.slug)
+        );
+
+        const filteredChildren = item.children.filter((child) => {
+          const childSlug = child.href.split("/").filter(Boolean).pop();
+          return activeBySlug.has(childSlug) && !disabledSubSlugs.has(childSlug);
+        });
+        return { ...item, children: filteredChildren };
+      }).filter(Boolean);
     }
   } catch (error) {
     // MongoDB might be unseeded or offline during pre-deployment builds
@@ -88,7 +127,7 @@ export default async function PublicLayout({ children }) {
       </a>
 
       {/* ─── Shared Header ────────────────────────────────────────────── */}
-      <PublicHeader settings={globalSettings} />
+      <PublicHeader settings={globalSettings} navItems={navItems} />
 
       {/* ─── Page Content ─────────────────────────────────────────────── */}
       <main id="main-content" className="flex-1 w-full" tabIndex={-1}>

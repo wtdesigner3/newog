@@ -17,6 +17,8 @@ import {
 import { ShieldCheck, ThermometerSnowflake, CheckCircle2, Phone, ArrowRight } from "lucide-react";
 import GlobalSetting from "src/app/models/GlobalSetting";
 
+export const revalidate = 0;
+
 /**
  * Horizontal Banner Image Mapping for Each Subcategory & Category.
  * Used for the wide horizontal image section rendered directly before the table.
@@ -62,8 +64,8 @@ function getBannerPosition(slug) {
  * Renders the wide horizontal product/category showcase banner directly above the model table
  * with consistent height across all product pages and custom object-position framing.
  */
-function ProductShowcaseBanner({ slug, alt }) {
-  const bannerImage = getBannerImage(slug);
+function ProductShowcaseBanner({ slug, alt, bannerImage: customBanner }) {
+  const bannerImage = customBanner || getBannerImage(slug);
   const bannerPosition = getBannerPosition(slug);
 
   return (
@@ -317,7 +319,7 @@ async function renderSubcategoryView(
 
       <PageContainer className="py-[40px] sm:py-[50px] space-y-8 sm:space-y-10">
         {/* ── 1. HORIZONTAL IMAGE BANNER SECTION (BEFORE TABLE - PURE CLEAN IMAGE) ── */}
-        <ProductShowcaseBanner slug={subcategory.slug} alt={subcategory.name} />
+        <ProductShowcaseBanner slug={subcategory.slug} alt={subcategory.name} bannerImage={subcategory.bannerImage} />
 
         {/* ── 2. TECHNICAL SPECIFICATIONS & MODEL COMPARISON TABLE ── */}
         <section id="specifications-matrix" className="scroll-mt-24">
@@ -422,7 +424,7 @@ async function renderMainCategoryView(
         </div>
 
         {/* ── Horizontal Banner Image for Selected Subcategory (PURE CLEAN IMAGE) ── */}
-        <ProductShowcaseBanner slug={subSlug} alt={selectedSub?.name || category.name} />
+        <ProductShowcaseBanner slug={subSlug} alt={selectedSub?.name || category.name} bannerImage={selectedSub?.bannerImage || category.bannerImage} />
 
         {/* Selected Subcategory Specifications Table */}
         <section id="specifications-matrix" className="scroll-mt-24">
@@ -481,7 +483,7 @@ async function renderProductDetailView(product) {
 
       <PageContainer className="py-[40px] sm:py-[50px] space-y-8">
         {/* Horizontal Banner Section for Product Category (PURE CLEAN IMAGE) ── */}
-        <ProductShowcaseBanner slug={subSlug} alt={product.model} />
+        <ProductShowcaseBanner slug={subSlug} alt={product.model} bannerImage={subcategory?.bannerImage || category?.bannerImage} />
 
         {/* Specifications & Comparison Table for the series */}
         <section id="specifications-matrix" className="scroll-mt-24">
