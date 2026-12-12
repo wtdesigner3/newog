@@ -112,7 +112,7 @@ export default function BannerPage() {
       const res = await fetch(url, { method, body: fd })
       const data = await res.json()
 
-      if (!res.ok) throw new Error(data.message || 'Save failed')
+      if (!res.ok) throw new Error(data.error ? `${data.message}: ${data.error}` : (data.message || 'Save failed'))
 
       addToast(isEdit ? 'Banner updated successfully!' : 'Banner added successfully!')
       setModal(null)
