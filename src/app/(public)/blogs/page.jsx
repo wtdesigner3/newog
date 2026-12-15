@@ -43,81 +43,24 @@ export const metadata = {
   },
 };
 
+import { CLIENT_BLOGS } from "src/lib/blogData";
+
 // Resilient fallback educational articles for offline builds and unseeded databases
-const FALLBACK_BLOGS = [
-  {
-    id: "fb-1",
-    slug: "selecting-high-ambient-air-conditioners-50c-climates",
-    title: "Selecting High-Ambient Air Conditioners: Engineering Guide for 52°C Climates",
-    category: "Cooling Engineering",
-    excerpt:
-      "Understand why standard residential AC units trip during peak tropical heatwaves and how heavy-duty engineering with oversized condenser coils sustains full cooling pull-down.",
-    date: "Oct 28, 2026",
-    readTime: "5 min read",
-    image: "/images/banner_ac_commercial.jpg",
-    tags: ["High Ambient", "52°C Cooling", "Tropical Cooling"],
-  },
-  {
-    id: "fb-2",
-    slug: "why-100-percent-copper-condenser-coils-matter",
-    title: "Why 100% Inner-Grooved Copper Condenser Coils Are Superior for Industrial Cooling",
-    category: "Materials & Durability",
-    excerpt:
-      "A technical comparison between copper and aluminum heat exchangers. Discover why inner-grooved Cu-DHP copper delivers double the thermal conductivity and zero corrosion risk.",
-    date: "Oct 20, 2026",
-    readTime: "6 min read",
-    image: "/images/banner_ac_industrial.jpg",
-    tags: ["Copper Coils", "Corrosion Resistance", "Heat Exchangers"],
-  },
-  {
-    id: "fb-3",
-    slug: "commercial-ac-inverter-vs-fixed-speed-savings",
-    title: "Commercial AC Efficiency: Inverter vs Fixed Speed Heavy-Duty AC Systems",
-    category: "Energy Efficiency",
-    excerpt:
-      "Evaluate seasonal power consumption (ISEER) across university campuses, corporate branches, and hospital wards to select between variable-speed inverter compressors and rugged fixed-speed workhorses.",
-    date: "Oct 14, 2026",
-    readTime: "7 min read",
-    image: "/images/banner_ac_tower.jpg",
-    tags: ["Inverter AC", "ISEER", "Commercial Power Savings"],
-  },
-  {
-    id: "fb-4",
-    slug: "preventive-maintenance-cleaning-heavy-duty-coils",
-    title: "Preventive Air Conditioner Maintenance: Cleaning Heavy Copper Coils & Filters",
-    category: "Maintenance & Service",
-    excerpt:
-      "Step-by-step best practices for institutional facility managers to maintain optimal static pressure, prevent compressor overheating, and prolong air conditioner operational lifespan.",
-    date: "Sep 30, 2026",
-    readTime: "4 min read",
-    image: "/images/slide1.jpg",
-    tags: ["Maintenance", "Air Filters", "Service Guide"],
-  },
-  {
-    id: "fb-5",
-    slug: "cassette-vs-ductable-ac-ceiling-cooling-selection",
-    title: "Cassette vs Ductable AC: Selecting Ceiling Cooling for Modern Institutions",
-    category: "Architectural Planning",
-    excerpt:
-      "How to determine whether a 4-way ceiling cassette or a concealed ducted AC system is best suited for your corporate boardroom, retail showroom, or auditorium layout.",
-    date: "Sep 18, 2026",
-    readTime: "5 min read",
-    image: "/images/slide2.jpg",
-    tags: ["Cassette AC", "Ductable AC", "Ceiling Layouts"],
-  },
-  {
-    id: "fb-6",
-    slug: "how-room-heat-load-calculations-prevent-ac-tripping",
-    title: "How Room Heat Load Calculations Prevent AC Compressor Derating",
-    category: "Technical Planning",
-    excerpt:
-      "Learn how solar heat gain through west-facing glass, high ceilings, and IT equipment affects real-world cooling tonnage requirements beyond simple floor square footage rules of thumb.",
-    date: "Sep 05, 2026",
-    readTime: "6 min read",
-    image: "/images/slide3.jpg",
-    tags: ["AC Sizing", "Heat Load", "Tonnage Estimation"],
-  },
-];
+const FALLBACK_BLOGS = CLIENT_BLOGS.map((b, idx) => ({
+  id: `fb-${idx + 1}`,
+  slug: b.slug,
+  title: b.title,
+  category: b.category,
+  excerpt: b.excerpt,
+  date: new Date(b.publishedAt).toLocaleDateString("en-IN", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }),
+  readTime: b.readTime,
+  image: b.coverImage,
+  tags: [b.category, "O.G. Heavy Duty", "Air Conditioners"],
+}));
 
 async function getPublishedBlogs() {
   try {
@@ -245,6 +188,7 @@ export default async function BlogsPage() {
                     src={post.image}
                     alt={post.title}
                     fill
+                    unoptimized={true}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 pointer-events-none"
                   />

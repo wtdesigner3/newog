@@ -23,193 +23,24 @@ import {
 
 export const revalidate = 3600; // 1 hour ISR
 
+import { CLIENT_BLOGS } from "src/lib/blogData";
+
 // Fallback articles for offline builds and unseeded databases
-const FALLBACK_ARTICLES = {
-  "selecting-high-ambient-air-conditioners-50c-climates": {
-    title: "Selecting High-Ambient Air Conditioners: Engineering Guide for 52°C Climates",
-    category: "Cooling Engineering",
-    date: "Oct 28, 2026",
-    readTime: "5 min read",
-    image: "/images/banner_ac_commercial.jpg",
-    tags: ["High Ambient", "52°C Cooling", "Tropical Cooling"],
-    excerpt:
-      "Understand why standard residential AC units trip in peak Indian summers and how high-ambient engineering with oversized condenser coils sustains full cooling pull-down.",
-    content: `
-      <p class="lead text-base sm:text-lg text-slate-700 font-medium mb-4">
-        During peak summer months across Northern and Western India, ambient temperatures regularly cross 45°C, with rooftop outdoor unit environments frequently touching 50°C to 52°C. Standard mass-market air conditioners frequently experience high-pressure thermal tripping under these extreme conditions.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Why Standard Air Conditioners Derate and Trip</h3>
-      <p class="text-slate-600 mb-4">
-        Most generic residential air conditioners are rated and calibrated to standard test conditions up to 35°C or 43°C. When outdoor ambient temperatures exceed this threshold, the condensing pressure spikes sharply. Standard compressors pull elevated current, resulting in internal overload protector trips and continuous on-off cycling without meaningful heat rejection.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">The OG Heavy Duty Engineering Approach</h3>
-      <p class="text-slate-600 mb-4">
-        OG Heavy Duty addresses severe high-ambient heat loads through uncompromising thermal engineering:
-      </p>
-      <ul class="list-disc pl-5 space-y-2 text-slate-600 mb-4">
-        <li><strong>Oversized 100% Inner-Grooved Copper Condenser Coils:</strong> Expanding the heat rejection surface area prevents refrigerant discharge pressure from spiking under 52°C sun exposure.</li>
-        <li><strong>Tropicalized High-Torque Compressors:</strong> Equipped with heavy-gauge copper windings and synthetic polyester lubricants that maintain film viscosity at elevated temperatures.</li>
-        <li><strong>Aerodynamic High-Static Fan Blades:</strong> Expelling hot discharge air rapidly away from the condenser coil to eliminate localized thermal recirculation.</li>
-      </ul>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Key Takeaways for Commercial Planners</h3>
-      <p class="text-slate-600 mb-4">
-        When planning institutional or commercial air conditioning installations, verify the manufacturer's maximum ambient operating threshold and coil metallurgy. Opting for heavy-gauge copper coils with anti-corrosion fin treatments ensures decade-long continuous duty performance without thermal derating.
-      </p>
-    `,
-  },
-  "why-100-percent-copper-condenser-coils-matter": {
-    title: "Why 100% Inner-Grooved Copper Condenser Coils Are Superior for Industrial Cooling",
-    category: "Materials & Durability",
-    date: "Oct 20, 2026",
-    readTime: "6 min read",
-    image: "/images/banner_ac_industrial.jpg",
-    tags: ["Copper Coils", "Corrosion Resistance", "Heat Exchangers"],
-    excerpt:
-      "A technical comparison between copper and aluminum heat exchangers and their real-world lifespan.",
-    content: `
-      <p class="lead text-base sm:text-lg text-slate-700 font-medium mb-4">
-        In the air conditioning industry, heat exchanger metallurgy is the single most critical factor dictating long-term equipment reliability, energy efficiency, and total cost of ownership.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Thermal Conductivity Comparison</h3>
-      <p class="text-slate-600 mb-4">
-        Pure copper exhibits a thermal conductivity of approximately 385 W/m·K, compared to roughly 205 W/m·K for aluminum alloys. This significant physical advantage translates into faster heat dissipation from high-pressure refrigerant vapors to the ambient airstream.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Inner-Grooved Tubing Geometry</h3>
-      <p class="text-slate-600 mb-4">
-        OG Heavy Duty utilizes micro-grooved internal rifling within our copper tubes. These internal micro-fins generate localized turbulent flow within the refrigerant stream, breaking boundary layers and augmenting internal heat transfer coefficients by up to 30% compared to smooth bore tubes.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Field Serviceability &amp; Repair</h3>
-      <p class="text-slate-600 mb-4">
-        Micro-punctures caused by environmental vibrations or aggressive urban contaminants can be easily identified and brazed on-site with standard oxy-acetylene torches by certified AC technicians. In contrast, all-aluminum microchannel coils frequently require total coil replacement at substantial expense and downtime.
-      </p>
-    `,
-  },
-  "commercial-ac-inverter-vs-fixed-speed-savings": {
-    title: "Commercial AC Efficiency: Inverter vs Fixed Speed Heavy-Duty AC Systems",
-    category: "Energy Efficiency",
-    date: "Oct 14, 2026",
-    readTime: "7 min read",
-    image: "/images/banner_ac_tower.jpg",
-    tags: ["Inverter AC", "ISEER", "Commercial Power Savings"],
-    excerpt:
-      "Evaluate seasonal power consumption (ISEER) across university campuses, corporate branches, and hospital wards to select between variable-speed inverter compressors and rugged fixed-speed workhorses.",
-    content: `
-      <p class="lead text-base sm:text-lg text-slate-700 font-medium mb-4">
-        Facility managers in corporate offices, universities, and commercial complexes frequently face the strategic decision of choosing between variable-speed inverter and traditional fixed-speed heavy-duty air conditioning systems.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Understanding the ISEER Metric</h3>
-      <p class="text-slate-600 mb-4">
-        The Bureau of Energy Efficiency (BEE) Indian Seasonal Energy Efficiency Ratio (ISEER) evaluates air conditioner energy efficiency across varying outdoor temperatures ranging from 24°C to 43°C. Inverter systems continuously modulate compressor motor speed to match real-time cooling demand, resulting in substantially higher ISEER ratings (typically 3.7 to 5.0) compared to fixed-speed units.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">When Inverter Technology Delivers Maximum ROI</h3>
-      <p class="text-slate-600 mb-4">
-        Inverter units provide superior energy economics in spaces with fluctuating thermal loads and extended operating cycles:
-      </p>
-      <ul class="list-disc pl-5 space-y-2 text-slate-600 mb-4">
-        <li><strong>Commercial Offices &amp; Educational Lecture Halls:</strong> Where occupancy fluctuates throughout the day, variable capacity modulation reduces power consumption by up to 35% to 45%.</li>
-        <li><strong>Precision Temperature Control:</strong> Eliminating temperature swings by holding room ambient within ±0.5°C of setpoint.</li>
-        <li><strong>Soft Starting Electronics:</strong> Low startup inrush current prevents electrical distribution tripping on generator backup.</li>
-      </ul>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">The Enduring Role of Fixed-Speed Rugged Workhorses</h3>
-      <p class="text-slate-600 mb-4">
-        Despite inverter gains, fixed-speed systems remain the preferred choice for industrial environments, server rooms, and regions with extreme grid voltage fluctuations. Their simplified electromagnetic controls, absence of sensitive inverter driver boards, and robust heavy-duty components ensure continuous operation under harsh power conditions.
-      </p>
-    `,
-  },
-  "preventive-maintenance-cleaning-heavy-duty-coils": {
-    title: "Preventive Air Conditioner Maintenance: Cleaning Heavy Copper Coils & Filters",
-    category: "Maintenance & Service",
-    date: "Sep 30, 2026",
-    readTime: "4 min read",
-    image: "/images/slide1.jpg",
-    tags: ["Maintenance", "Air Filters", "Service Guide"],
-    excerpt:
-      "Step-by-step best practices for institutional facility managers to maintain optimal static pressure, prevent compressor overheating, and prolong air conditioner operational lifespan.",
-    content: `
-      <p class="lead text-base sm:text-lg text-slate-700 font-medium mb-4">
-        Systematic preventive maintenance is the most effective safeguard against compressor burnout, elevated power consumption, and unexpected cooling failures during peak summer heatwaves.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">The Thermal Penalty of Fouled Heat Exchangers</h3>
-      <p class="text-slate-600 mb-4">
-        Airborne dust, urban particulate matter, and environmental oils form an insulating layer over condenser fins. Even a 0.5 mm layer of dust accumulation on the condenser coil reduces heat transfer efficiency by up to 21%, forcing compressor head pressure and discharge temperatures to operate dangerously close to high-pressure thermal cutoffs.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Standard Cleaning Protocol</h3>
-      <ul class="list-disc pl-5 space-y-2 text-slate-600 mb-4">
-        <li><strong>Bi-Weekly Indoor Filter Washing:</strong> Clean high-density nylon filters under running water to sustain designed CFM airflow and eliminate motor static overload.</li>
-        <li><strong>Low-Pressure Coil Flushing:</strong> Use wide-angle, low-pressure water sprays (below 100 PSI) straight against the fin plane to prevent bending the delicate aluminum fin structure.</li>
-        <li><strong>pH-Neutral Detergent Application:</strong> Wash hydrophilic blue-fin coils using non-acidic, pH-neutral biodegradable cleaning solutions that clean without stripping protective anti-corrosive chemical coatings.</li>
-        <li><strong>Electrical Termination Check:</strong> Inspect contactor terminals and capacitor capacitance values to prevent single-phasing and compressor winding stress.</li>
-      </ul>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Seasonal Pre-Summer Commissioning</h3>
-      <p class="text-slate-600 mb-4">
-        Always commission an authorized technical inspection before March to test refrigerant charge, measure operating current against rated FLA, and verify unobstructed outdoor airflow clearances.
-      </p>
-    `,
-  },
-  "cassette-vs-ductable-ac-ceiling-cooling-selection": {
-    title: "Cassette vs Ductable AC: Selecting Ceiling Cooling for Modern Institutions",
-    category: "Architectural Planning",
-    date: "Sep 18, 2026",
-    readTime: "5 min read",
-    image: "/images/slide2.jpg",
-    tags: ["Cassette AC", "Ductable AC", "Ceiling Layouts"],
-    excerpt:
-      "How to determine whether a 4-way ceiling cassette or a concealed ducted AC system is best suited for your corporate boardroom, retail showroom, or auditorium layout.",
-    content: `
-      <p class="lead text-base sm:text-lg text-slate-700 font-medium mb-4">
-        Architects, interior designers, and corporate planners must balance aesthetics, structural ceiling constraints, and thermal distribution when selecting centralized ceiling cooling equipment.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">4-Way Ceiling Cassette Systems</h3>
-      <p class="text-slate-600 mb-4">
-        Ceiling cassettes are self-contained indoor units flush-mounted into modular 600x600 mm or 900x900 mm false ceiling grids:
-      </p>
-      <ul class="list-disc pl-5 space-y-2 text-slate-600 mb-4">
-        <li><strong>360-Degree Air Distribution:</strong> Independent motorized louvers disperse cooled air evenly across all four directions, minimizing localized thermal drafts.</li>
-        <li><strong>Compact Ceiling Void Requirement:</strong> Requires minimal plenum depth (typically 260 mm to 320 mm), making them suitable for low-clearance renovations.</li>
-        <li><strong>Integrated Condensate Lift Pump:</strong> Built-in pumps lift condensate up to 750 mm above ceiling level, simplifying drainage piping layout.</li>
-      </ul>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Concealed Ductable Split Units</h3>
-      <p class="text-slate-600 mb-4">
-        Concealed ductable units conceal the indoor cooling chassis entirely above the false ceiling or in service mezzanines, distributing air through insulated sheet metal or spiral ducting:
-      </p>
-      <ul class="list-disc pl-5 space-y-2 text-slate-600 mb-4">
-        <li><strong>Architectural Cleanliness:</strong> Only linear slot diffusers or discrete supply grilles remain visible in occupied spaces.</li>
-        <li><strong>Superior Acoustic Control:</strong> Placing the indoor fan section away from occupied seating and using acoustic duct lining delivers ultra-quiet NC-30 noise criteria.</li>
-        <li><strong>Extensive Static Pressure Capability:</strong> Capable of pushing air through extensive duct layouts across partitioned executive suites, auditoriums, and open-plan floors.</li>
-      </ul>
-    `,
-  },
-  "how-room-heat-load-calculations-prevent-ac-tripping": {
-    title: "How Room Heat Load Calculations Prevent AC Compressor Derating",
-    category: "Technical Planning",
-    date: "Sep 05, 2026",
-    readTime: "6 min read",
-    image: "/images/slide3.jpg",
-    tags: ["AC Sizing", "Heat Load", "Tonnage Estimation"],
-    excerpt:
-      "Learn how solar heat gain through west-facing glass, high ceilings, and IT equipment affects real-world cooling tonnage requirements beyond simple floor square footage rules of thumb.",
-    content: `
-      <p class="lead text-base sm:text-lg text-slate-700 font-medium mb-4">
-        A common pitfall in AC installation is sizing air conditioning capacity exclusively on floor area (e.g., 1 Ton per 100 sq. ft.). In extreme high-ambient Indian climates, solar radiation, building geometry, and sensible heat sources frequently double the actual thermal load.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">The Components of Real Cooling Heat Load</h3>
-      <ul class="list-disc pl-5 space-y-2 text-slate-600 mb-4">
-        <li><strong>Direct Solar Radiation (Solar Heat Gain Coefficient):</strong> Unshaded western and southern glass windows introduce intense radiant energy during peak afternoon hours (up to 450 W/m²).</li>
-        <li><strong>Roof Conduction on Top Floors:</strong> Uninsulated flat concrete roofs absorb intense radiant sunlight, conducting substantial heat downward into living areas well into the evening.</li>
-        <li><strong>Occupancy &amp; Fresh Air Ventilation:</strong> Each person contributes approximately 100 W of sensible and latent body heat, while fresh air infiltration increases latent dehumidification load.</li>
-        <li><strong>Sensible Equipment Load:</strong> Computers, printers, server racks, and commercial lighting add continuous wattage directly into the conditioned space.</li>
-      </ul>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">The Consequence of Undersizing vs Oversizing</h3>
-      <p class="text-slate-600 mb-4">
-        Undersized units run at 100% duty cycle continuously without achieving the setpoint, leading to elevated compressor winding temperatures and eventual high-pressure safety trips. Conversely, gross oversizing causes rapid on-off short-cycling, poor humidity removal, and premature contactor wear.
-      </p>
-      <h3 class="text-xl font-bold text-slate-900 mt-6 mb-3">Using the OG Heavy Duty Guided Sizing Engine</h3>
-      <p class="text-slate-600 mb-4">
-        Our engineers recommend using our interactive AC Sizing Tool to model room volume, sun exposure, and occupancy before purchasing commercial or residential systems.
-      </p>
-    `,
-  },
-};
+const FALLBACK_ARTICLES = Object.fromEntries(
+  CLIENT_BLOGS.map((b) => [
+    b.slug,
+    {
+      title: b.title,
+      category: b.category,
+      date: new Date(b.publishedAt).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }),
+      readTime: b.readTime,
+      image: b.coverImage,
+      tags: [b.category, "O.G. Heavy Duty", "Air Conditioners"],
+      excerpt: b.excerpt,
+      content: b.content,
+    },
+  ])
+);
 
 export async function generateStaticParams() {
   return Object.keys(FALLBACK_ARTICLES).map((slug) => ({

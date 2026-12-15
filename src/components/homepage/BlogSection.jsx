@@ -3,76 +3,23 @@ import { connectDB } from "src/app/lib/config";
 import Blog from "src/app/models/Blog";
 import { PageContainer } from "src/components/public";
 import BlogCarousel from "./BlogCarousel";
+import { CLIENT_BLOGS } from "src/lib/blogData";
 
 // Verified fallback educational articles for robust carousel rendering
-export const FALLBACK_BLOGS = [
-  {
-    id: "fb-1",
-    slug: "selecting-high-ambient-air-conditioners-50c-climates",
-    title: "Selecting High-Ambient Air Conditioners: Engineering Guide for 52°C Climates",
-    category: "Air Conditioning Engineering",
-    excerpt:
-      "Understand why standard residential AC units trip during peak tropical heatwaves and how heavy-duty engineering with oversized condenser coils sustains full cooling pull-down.",
-    date: "Oct 28, 2026",
-    readTime: "5 min read",
-    image: "/images/banner_ac_commercial.jpg",
-  },
-  {
-    id: "fb-2",
-    slug: "why-100-percent-copper-condenser-coils-matter",
-    title: "Why 100% Inner-Grooved Copper Condenser Coils Are Essential for Longevity",
-    category: "Materials & Durability",
-    excerpt:
-      "A technical comparison between copper and aluminum heat exchangers. Discover why inner-grooved Cu-DHP copper delivers double the thermal conductivity and zero corrosion risk.",
-    date: "Oct 20, 2026",
-    readTime: "6 min read",
-    image: "/images/banner_ac_industrial.jpg",
-  },
-  {
-    id: "fb-3",
-    slug: "commercial-ac-inverter-vs-fixed-speed-savings",
-    title: "Commercial Cooling Efficiency: Inverter vs Fixed Speed Heavy-Duty AC Systems",
-    category: "Energy Efficiency",
-    excerpt:
-      "Evaluate seasonal power consumption (ISEER) across university campuses, corporate towers, and healthcare wards to select between inverter systems and rugged fixed-speed workhorses.",
-    date: "Oct 14, 2026",
-    readTime: "7 min read",
-    image: "/images/banner_ac_tower.jpg",
-  },
-  {
-    id: "fb-4",
-    slug: "preventive-maintenance-cleaning-heavy-duty-coils",
-    title: "Preventive Air Conditioner Maintenance: Cleaning Heavy Copper Coils & Filters",
-    category: "Maintenance & Service",
-    excerpt:
-      "Step-by-step best practices for institutional facility managers to maintain optimal static pressure, prevent compressor overheating, and prolong air conditioner operational lifespan.",
-    date: "Sep 30, 2026",
-    readTime: "4 min read",
-    image: "/images/slide1.jpg",
-  },
-  {
-    id: "fb-5",
-    slug: "cassette-vs-ductable-ac-ceiling-cooling-selection",
-    title: "Cassette vs Ductable AC: Selecting Ceiling Cooling for Modern Institutions",
-    category: "Architectural Planning",
-    excerpt:
-      "How to determine whether a 4-way ceiling cassette or a concealed ductable air conditioning system is best suited for your corporate boardroom, retail showroom, or auditorium layout.",
-    date: "Sep 18, 2026",
-    readTime: "5 min read",
-    image: "/images/slide2.jpg",
-  },
-  {
-    id: "fb-6",
-    slug: "high-static-pressure-ductable-sizing-banquets",
-    title: "High-Static Pressure Ductable Sizing for Large Auditoriums & Banquets",
-    category: "Cooling Engineering",
-    excerpt:
-      "Master engineering considerations for high-occupancy event halls requiring long duct runs, uniform laminar air diffusion, and low-dB acoustic damper control.",
-    date: "Sep 05, 2026",
-    readTime: "8 min read",
-    image: "/images/slide3.jpg",
-  },
-];
+export const FALLBACK_BLOGS = CLIENT_BLOGS.map((b, idx) => ({
+  id: `fb-${idx + 1}`,
+  slug: b.slug,
+  title: b.title,
+  category: b.category,
+  excerpt: b.excerpt,
+  date: new Date(b.publishedAt).toLocaleDateString("en-IN", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }),
+  readTime: b.readTime,
+  image: b.coverImage,
+}));
 
 async function getFeaturedBlogs() {
   try {
