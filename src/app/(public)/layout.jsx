@@ -20,7 +20,7 @@ async function fetchGlobalSettingsFast() {
       (async () => {
         await connectDB();
         return await GlobalSetting.findOne().lean();
-      } )(),
+      })(),
       timeoutPromise,
     ]);
   } catch {
@@ -118,69 +118,69 @@ export default async function PublicLayout({ children }) {
   return (
     <QuoteModalProvider primaryPhone={globalSettings?.primaryPhone}>
       <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans selection:bg-[#0f7ae0] selection:text-white w-full">
-      {/* ─── Accessible Skip-to-Content Link ──────────────────────────── */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0f7ae0] focus:text-white focus:rounded-md focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
-      >
-        Skip to main content
-      </a>
+        {/* ─── Accessible Skip-to-Content Link ──────────────────────────── */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0f7ae0] focus:text-white focus:rounded-md focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+        >
+          Skip to main content
+        </a>
 
-      {/* ─── Shared Header ────────────────────────────────────────────── */}
-      <PublicHeader settings={globalSettings} navItems={navItems} />
+        {/* ─── Shared Header ────────────────────────────────────────────── */}
+        <PublicHeader settings={globalSettings} navItems={navItems} />
 
-      {/* ─── Page Content ─────────────────────────────────────────────── */}
-      <main id="main-content" className="flex-1 w-full" tabIndex={-1}>
-        {children}
-      </main>
+        {/* ─── Page Content ─────────────────────────────────────────────── */}
+        <main id="main-content" className="flex-1 w-full" tabIndex={-1}>
+          {children}
+        </main>
 
-      {/* ─── Shared Footer ────────────────────────────────────────────── */}
-      <PublicFooter settings={globalSettings} />
+        {/* ─── Shared Footer ────────────────────────────────────────────── */}
+        <PublicFooter settings={globalSettings} />
 
-      {/* ─── Google Analytics & Tag Manager (Configured in Global Settings) ─ */}
-      {globalSettings?.googleAnalyticsId && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${globalSettings.googleAnalyticsId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="google-analytics" strategy="afterInteractive">
-            {`
+        {/* ─── Google Analytics & Tag Manager (Configured in Global Settings) ─ */}
+        {globalSettings?.googleAnalyticsId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${globalSettings.googleAnalyticsId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){window.dataLayer.push(arguments);}
               gtag('js', new Date());
               gtag('config', '${globalSettings.googleAnalyticsId}');
             `}
-          </Script>
-        </>
-      )}
+            </Script>
+          </>
+        )}
 
-      {globalSettings?.googleTagManagerId && (
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`
+        {globalSettings?.googleTagManagerId && (
+          <Script id="google-tag-manager" strategy="afterInteractive">
+            {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','${globalSettings.googleTagManagerId}');
           `}
-        </Script>
-      )}
+          </Script>
+        )}
 
-      {globalSettings?.customHeadCode && (
-        <div
-          id="custom-head-code"
-          dangerouslySetInnerHTML={{ __html: globalSettings.customHeadCode }}
-        />
-      )}
-      {globalSettings?.customBodyCode && (
-        <div
-          id="custom-body-code"
-          dangerouslySetInnerHTML={{ __html: globalSettings.customBodyCode }}
-        />
-      )}
-    </div>
-  </QuoteModalProvider>
+        {globalSettings?.customHeadCode && (
+          <div
+            id="custom-head-code"
+            dangerouslySetInnerHTML={{ __html: globalSettings.customHeadCode }}
+          />
+        )}
+        {globalSettings?.customBodyCode && (
+          <div
+            id="custom-body-code"
+            dangerouslySetInnerHTML={{ __html: globalSettings.customBodyCode }}
+          />
+        )}
+      </div>
+    </QuoteModalProvider>
   );
 }
 
