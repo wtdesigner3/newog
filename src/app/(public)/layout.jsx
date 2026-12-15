@@ -3,7 +3,7 @@ import { connectDB } from "src/app/lib/config";
 import GlobalSetting from "src/app/models/GlobalSetting";
 import Category from "src/app/models/Category";
 import PublicHeader from "src/components/public/PublicHeader";
-import { PUBLIC_NAV_ITEMS } from "src/components/public/DesktopNavigation";
+import { PUBLIC_NAV_ITEMS } from "src/lib/navigationData";
 import PublicFooter from "src/components/public/PublicFooter";
 import { QuoteModalProvider } from "src/context/QuoteModalContext";
 
@@ -20,7 +20,7 @@ async function fetchGlobalSettingsFast() {
       (async () => {
         await connectDB();
         return await GlobalSetting.findOne().lean();
-      })(),
+      } )(),
       timeoutPromise,
     ]);
   } catch {

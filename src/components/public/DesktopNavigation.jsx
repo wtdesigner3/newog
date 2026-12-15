@@ -4,61 +4,9 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { PUBLIC_NAV_ITEMS } from "@/lib/navigationData";
 
-/**
- * 2-Tier Header Navigation based on client requirements:
- * Top-level: Domestic AC, Light Commercial AC, Blogs, About Us, FAQs, Contact
- * Dropdown shows ONLY subcategories (no 3rd tier / sub-sub flyout).
- */
-export const PUBLIC_NAV_ITEMS = [
-  { label: "Home", href: "/" },
-  {
-    label: "Domestic AC",
-    slug: "domestic-ac",
-    href: "#",
-    children: [
-      {
-        label: "Window AC",
-        href: "/products/domestic-ac/window-ac",
-      },
-      {
-        label: "Split Hi-Wall Air Conditioner",
-        href: "/products/domestic-ac/split-ac",
-      },
-    ],
-  },
-  {
-    label: "Light Commercial AC",
-    slug: "light-commercial-ac",
-    href: "#",
-    children: [
-      {
-        label: "Four Way Cassette AC",
-        href: "/products/light-commercial-ac/four-way-cassette-ac",
-      },
-      {
-        label: "Ductable AC",
-        href: "/products/light-commercial-ac/ductable-ac",
-      },
-      {
-        label: "One-Way Cassette AC",
-        href: "/products/light-commercial-ac/one-way-cassette-ac",
-      },
-      {
-        label: "Floor Standing (Tower) AC",
-        href: "/products/light-commercial-ac/floor-standing-ac",
-      },
-      {
-        label: "Survivor AC",
-        href: "/products/light-commercial-ac/survivor-ac",
-      },
-    ],
-  },
-  { label: "About Us", href: "/about-us" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "FAQs", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-];
+export { PUBLIC_NAV_ITEMS };
 
 export default function DesktopNavigation({ navItems = PUBLIC_NAV_ITEMS }) {
   const pathname = usePathname();
