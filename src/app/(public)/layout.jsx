@@ -71,10 +71,9 @@ export default async function PublicLayout({ children }) {
         if (!item.children) return item;
         const parentSlug = item.slug || item.href.split("/").filter(Boolean).pop();
         const parentCat = activeBySlug.get(parentSlug);
-        if (!parentCat) return null;
 
         const disabledSubSlugs = new Set(
-          (Array.isArray(parentCat.subcategories) ? parentCat.subcategories : [])
+          (Array.isArray(parentCat?.subcategories) ? parentCat.subcategories : [])
             .filter(
               (sub) =>
                 sub &&
@@ -89,6 +88,7 @@ export default async function PublicLayout({ children }) {
           const childSlug = child.href.split("/").filter(Boolean).pop();
           return activeBySlug.has(childSlug) && !disabledSubSlugs.has(childSlug);
         });
+        if (filteredChildren.length === 0) return null;
         return { ...item, children: filteredChildren };
       }).filter(Boolean);
     }
