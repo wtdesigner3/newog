@@ -29,7 +29,7 @@ export default function CompanyIntro({
   data,
 }) {
   const badge = data?.badge || "PIONEERING HIGH-AMBIENT COOLING";
-  const title = data?.title || "Engineered to Cool Where Ordinary Air Conditioners Fail";
+  const title = data?.title?.trim() || "";
   
   // Display Logic: If short_description is provided, use it. Otherwise, extract a clean limited excerpt from description.
   let descriptionText = "";
@@ -117,9 +117,11 @@ export default function CompanyIntro({
                 <Sparkles size={13} />
                 <span>{badge}</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-slate-900 tracking-tight leading-[1.15]">
-                {title}
-              </h2>
+              {title && (
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-slate-900 tracking-tight leading-[1.15]">
+                  {title}
+                </h2>
+              )}
             </div>
 
             {/* Description Paragraph */}

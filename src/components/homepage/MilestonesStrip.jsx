@@ -150,18 +150,17 @@ export default function MilestonesStrip({ items = null }) {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#080E21] text-white py-[60px] overflow-hidden border-y border-slate-800"
+      className="relative bg-slate-50 text-slate-900 py-[60px] overflow-hidden border-y border-slate-200"
     >
-      {/* Background Blueprint Grid & Ambient Cool Glows */}
-      <div className="absolute inset-0 bg-ac-blueprint-dark opacity-75 pointer-events-none" />
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/4 w-[400px] h-[250px] bg-cyan-500/8 rounded-full blur-3xl pointer-events-none" />
+      {/* Ambient Light Cool Glows */}
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 right-1/4 w-[400px] h-[250px] bg-sky-400/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Subtle top indicator highlight */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#0f7ae0] to-transparent" />
 
       <PageContainer>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-200">
           {displayList.map((item, idx) => {
             const Icon = (typeof item.icon === 'function' || typeof item.icon === 'object') && item.icon !== null
               ? item.icon
@@ -180,16 +179,16 @@ export default function MilestonesStrip({ items = null }) {
               >
                 {/* Icon & Badge */}
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-400/20 text-[#0f7ae0] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/80 text-[#0f7ae0] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/80">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-[#0f7ae0] border border-slate-200 shadow-2xs">
                     {item.badge}
                   </span>
                 </div>
 
                 {/* Animated Value */}
-                <p className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-[#38bdf8] tabular-nums">
+                <p className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-[#0a4b8a] to-[#0f7ae0] tabular-nums">
                   <AnimatedCounter
                     target={targetVal}
                     suffix={item.suffix || ""}
@@ -201,12 +200,12 @@ export default function MilestonesStrip({ items = null }) {
                 </p>
 
                 {/* Label */}
-                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200 mt-2 font-sans">
+                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800 mt-2 font-sans">
                   {item.label}
                 </h3>
 
                 {/* Subtext */}
-                <p className="text-xs text-slate-400 mt-1 max-w-[220px] font-sans leading-relaxed">
+                <p className="text-xs text-slate-600 mt-1 max-w-[220px] font-sans leading-relaxed">
                   {item.subtext}
                 </p>
               </div>

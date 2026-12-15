@@ -3,7 +3,6 @@ import { connectDB } from "../lib/config";
 import HomeSeo from "../models/HomeSeo";
 import Banner from "../models/Banner";
 import HomeAbout from "../models/HomeAbout";
-import WhyChoose from "../models/whyChoose";
 import Work from "../models/Work";
 import HomeExtra from "../models/HomeExtra";
 import Milestone from "../models/Milestone";
@@ -13,7 +12,6 @@ import {
   HeroSection,
   CompanyIntro,
   MilestonesStrip,
-  EngineeringDifferentiators,
   ClienteleShowcase,
   BlogSection,
   EnquiryCta,
@@ -262,7 +260,6 @@ export default async function HomePage(props) {
     seoData,
     bannersData,
     homeAboutData,
-    whyChooseData,
     clientWorkData,
     homeExtraData,
     milestonesData,
@@ -272,7 +269,6 @@ export default async function HomePage(props) {
     getHomeSeo(),
     getBanners(),
     getHomeAbout(),
-    getWhyChoose(),
     getClientWork(),
     getHomeExtra(),
     getMilestones(),
@@ -348,15 +344,7 @@ export default async function HomePage(props) {
       {/* ─── 3. MILESTONES STRIP: 3 Core Engineered Milestones (Dark Blueprint) ─── */}
       <MilestonesStrip items={milestonesData} />
 
-      {/* ─── 4. ENGINEERING DIFFERENTIATORS: 6 Compact Technical Pillars (Crisp White) ─── */}
-      <EngineeringDifferentiators
-        items={whyChooseData}
-        badge={homeExtraData?.choose_badge}
-        title={homeExtraData?.choose_title}
-        subtitle={homeExtraData?.choose_subtitle}
-      />
-
-      {/* ─── 5. CLIENTELE SHOWCASE: Dual-Row Marquee Carousel (Dark Blueprint) ─── */}
+      {/* ─── 4. CLIENTELE SHOWCASE: Dual-Row Marquee Carousel (Dark Blueprint) ─── */}
       <ClienteleShowcase
         logos={clientWorkData}
         badge={homeExtraData?.work_badge}

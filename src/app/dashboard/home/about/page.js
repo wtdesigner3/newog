@@ -204,10 +204,9 @@ export default function HomeAboutPage() {
                 </div>
                 <div className="md:col-span-7">
                   <FloatingInput
-                    label="Main Section Title *"
+                    label="Main Section Title (leave blank to hide)"
                     value={form.title}
                     onChange={e => updateField('title', e.target.value)}
-                    required
                     placeholder="e.g. Engineered to Cool Where Ordinary Air Conditioners Fail"
                     rightElement={<AIAssistantButton context="OG Heavy Duty About Section Title" field="Catchy Title" onGenerate={(val) => updateField('title', val)} />}
                   />
