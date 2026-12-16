@@ -267,9 +267,11 @@ export default async function AboutUsPage() {
                   <Sparkles size={13} />
                   <span>{homeAbout?.badge || "PIONEERING HIGH-AMBIENT COOLING"}</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-slate-900 tracking-tight leading-[1.15]">
-                  {homeAbout?.title || "High-Performance Cooling Aligned with Make in India"}
-                </h2>
+                {homeAbout?.title?.trim() && (
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-slate-900 tracking-tight leading-[1.15]">
+                    {homeAbout.title.trim()}
+                  </h2>
+                )}
               </div>
 
               {/* Dynamic Content Narrative */}

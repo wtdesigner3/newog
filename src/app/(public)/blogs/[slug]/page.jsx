@@ -21,7 +21,7 @@ import {
   PublicPageBanner,
 } from "src/components/public";
 
-export const revalidate = 3600; // 1 hour ISR
+export const revalidate = 0; // Real-time sync with dashboard edits
 
 import { CLIENT_BLOGS } from "src/lib/blogData";
 
@@ -241,7 +241,6 @@ export default async function BlogDetailPage({ params }) {
       {/* ─── Consistent Public Page Hero Banner ──────────────────────── */}
       <PublicPageBanner
         title={post.title}
-        subtitle={post.excerpt}
         badge={post.category || "COOLING ENGINEERING"}
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}
