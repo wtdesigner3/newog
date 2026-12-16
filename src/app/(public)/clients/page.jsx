@@ -272,7 +272,6 @@ export default function ClientsPage() {
       {/* ─── 1. PAGE BANNER ─── */}
       <PublicPageBanner
         title="Our Prestigious Clients"
-        subtitle="Over 50,000 commercial cooling units deployed across central government ministries, prestigious national universities, public sector undertakings, and leading banks."
         badge="PRESTIGIOUS CLIENTELE"
         bgImage="/uploads/breadcrumb/1648811556_download.jpg"
         breadcrumbItems={breadcrumbs}

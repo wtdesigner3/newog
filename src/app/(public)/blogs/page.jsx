@@ -161,7 +161,6 @@ export default async function BlogsPage() {
       {/* ─── Consistent Public Page Hero Banner ──────────────────────── */}
       <PublicPageBanner
         title="Technical Blogs & Engineering Insights"
-        subtitle="Educational guides, 52°C tropical heatwave engineering, 100% inner-grooved copper coil durability, and institutional climate control protocols."
         badge="COOLING ENGINEERING INSIGHTS"
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}

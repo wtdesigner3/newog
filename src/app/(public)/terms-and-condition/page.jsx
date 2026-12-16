@@ -136,7 +136,6 @@ export default function TermsAndConditionPage() {
       {/* ─── Standardized Public Page Hero Banner ─────────────────────── */}
       <PublicPageBanner
         title="Terms & Conditions"
-        subtitle="Official website terms of use, commercial sales conditions, technical specification policies, and legal jurisdiction for OG Heavy Duty Air Conditioners."
         badge="COMMERCIAL & WEBSITE TERMS OF USE"
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}

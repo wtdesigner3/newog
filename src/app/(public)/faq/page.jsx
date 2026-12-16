@@ -252,7 +252,6 @@ export default async function FaqPage() {
       {/* ─── Consistent Public Page Hero Banner ──────────────────────── */}
       <PublicPageBanner
         title="Frequently Asked Questions"
-        subtitle="Find verified answers regarding our Delhi showroom, accepted payment methods (Cash, UPI, Cards, EMI), operating hours, cooling tonnage sizing, and heavy-duty air conditioning engineering."
         badge="CUSTOMER & TECHNICAL SUPPORT"
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}

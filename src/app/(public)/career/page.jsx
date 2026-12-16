@@ -109,7 +109,6 @@ export default function CareerPage() {
       {/* ─── Standardized Public Page Banner ─────────────────────────────── */}
       <PublicPageBanner
         title="Careers & Job Openings"
-        subtitle="Build the future of high-ambient air conditioning engineering. Explore open positions across technical commissioning, plant manufacturing, and commercial sales."
         badge="JOIN OUR ENGINEERING & SALES TEAMS"
         bgImage="/uploads/breadcrumb/1648815831_download.jpg"
         breadcrumbItems={breadcrumbs}

@@ -136,7 +136,6 @@ export default function PrivacyPolicyPage() {
       {/* ─── Standardized Public Page Hero Banner ─────────────────────── */}
       <PublicPageBanner
         title="Privacy Policy"
-        subtitle="OG Heavy Duty is committed to safeguarding personal data and maintaining strict digital privacy standards in compliance with India's Digital Personal Data Protection Act, 2023 (DPDP Act 2023)."
         badge="DATA PROTECTION & DPDP ACT 2023 COMPLIANCE"
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}

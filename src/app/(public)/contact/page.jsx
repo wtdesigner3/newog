@@ -148,7 +148,6 @@ export default async function ContactPage() {
       {/* ─── Consistent Public Page Hero Banner ──────────────────────── */}
       <PublicPageBanner
         title="Contact Us"
-        subtitle="Whether you are an institutional buyer, dealer partner, facility engineer, or commercial client, our New Delhi technical desk is at your service."
         badge="CUSTOMER CARE & COMMERCIAL SALES"
         bgImage="/uploads/breadcrumb/1648811556_download.jpg"
         breadcrumbItems={breadcrumbs}

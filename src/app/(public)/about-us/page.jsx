@@ -191,7 +191,6 @@ export default async function AboutUsPage() {
       {/* ─── 1. PAGE BANNER: Image in Background with Cinematic Brand Overlay ─── */}
       <PublicPageBanner
         title="Engineering Resilience for Tropical Climates"
-        subtitle="Over 30 years of heavy-duty commercial air conditioning manufacturing, purpose-built for continuous duty up to 52°C ambient."
         badge="ABOUT OG HEAVY DUTY"
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}

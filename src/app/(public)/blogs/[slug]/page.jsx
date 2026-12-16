@@ -241,7 +241,7 @@ export default async function BlogDetailPage({ params }) {
       {/* ─── Consistent Public Page Hero Banner ──────────────────────── */}
       <PublicPageBanner
         title={post.title}
-        subtitle={post.excerpt || "In-depth engineering analysis and operational protocols from OG Heavy Duty."}
+        subtitle={post.excerpt}
         badge={post.category || "COOLING ENGINEERING"}
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}

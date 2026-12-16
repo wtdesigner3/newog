@@ -132,7 +132,6 @@ export default function WarrantyTermsPage() {
       {/* ─── Standardized Public Page Banner ─────────────────────────────── */}
       <PublicPageBanner
         title="Warranty Terms & Conditions"
-        subtitle="Official manufacturer warranty policy, standard unit coverage, extended compressor protection, maintenance guidelines, and RMA service claim procedures."
         badge="OFFICIAL MANUFACTURER WARRANTY POLICY"
         bgImage="/uploads/breadcrumb/1648811523_download.jpg"
         breadcrumbItems={breadcrumbs}
