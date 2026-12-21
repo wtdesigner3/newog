@@ -20,7 +20,7 @@ export const SLIDES = [
       "High-efficiency inverter split air conditioners engineered with 100% inner-grooved copper coils and whisper-quiet airflow for luxury residences, apartments, and modern homes.",
     primaryCta: { label: "Explore Domestic AC", href: "/products/domestic-ac" },
     secondaryCta: { label: "Download PDF Catalog", href: "/uploads/OG Heavy Duty-updated.pdf", isDownload: true },
-    badge: "100% Inner-Grooved Pure Copper",
+    badge: "",
   },
   {
     id: "restaurant-hospitality-cooling",

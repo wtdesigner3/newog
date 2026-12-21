@@ -12,7 +12,7 @@ const DEFAULT_PUBLIC_SETTINGS = {
   adminTitle: "OG Heavy Duty Air Conditioners",
   footerDescription:
     "Engineered in India for demanding Indian climatic conditions. Heavy-duty tropical rotary compressors, 100% grooved copper coils, and proven commercial durability.",
-  primaryEmail: "info@ogheavyduty.in",
+  primaryEmail: "infoogheavydutyac@gmail.com",
   primaryPhone: "+91 93235 82341",
   footerPhone: "+91 98765 43210",
   address: "New Delhi, India",

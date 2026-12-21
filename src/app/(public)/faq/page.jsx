@@ -185,9 +185,9 @@ const FAQ_ITEMS = [
     isVerified: false,
     question: "How do I schedule an installation, site survey, or preventive maintenance service?",
     answer:
-      "You can contact our customer service and technical support helpline at 011-35727834 or email us at info@ogheavyduty.in. You can also submit an online enquiry form, and a cooling technical consultant will respond within 24 business hours.",
+      "You can contact our customer service and technical support helpline at 011-35727834 or email us at infoogheavydutyac@gmail.com. You can also submit an online enquiry form, and a cooling technical consultant will respond within 24 business hours.",
     answerHtml:
-      "<p>You can schedule an installation, site inspection, or service consultation through any of the following channels:</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Phone Helpline:</strong> 011-35727834 (Mon–Sun: 10:00 AM – 7:00 PM)</li><li><strong>Direct Mobile / WhatsApp:</strong> +91 93199 77568</li><li><strong>Email:</strong> <a href='mailto:info@ogheavyduty.in' class='text-[#0f7ae0] underline'>info@ogheavyduty.in</a></li><li><strong>Online Form:</strong> Fill out our quick <a href='/contact-us' class='text-[#0f7ae0] underline'>Contact &amp; Enquiry Form</a></li></ul>",
+      "<p>You can schedule an installation, site inspection, or service consultation through any of the following channels:</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Phone Helpline:</strong> 011-35727834 (Mon–Sun: 10:00 AM – 7:00 PM)</li><li><strong>Direct Mobile / WhatsApp:</strong> +91 93199 77568</li><li><strong>Email:</strong> <a href='mailto:infoogheavydutyac@gmail.com' class='text-[#0f7ae0] underline'>infoogheavydutyac@gmail.com</a></li><li><strong>Online Form:</strong> Fill out our quick <a href='/contact-us' class='text-[#0f7ae0] underline'>Contact &amp; Enquiry Form</a></li></ul>",
     relatedLink: {
       label: "Submit an Online Service Request",
       href: "/contact-us",

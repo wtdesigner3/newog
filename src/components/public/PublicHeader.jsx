@@ -28,7 +28,7 @@ export default function PublicHeader({
 
   // Verified brand data fallbacks
   const primaryPhone = settings?.primaryPhone || "011-35727834";
-  const primaryEmail = settings?.primaryEmail || "info@ogheavyduty.in";
+  const primaryEmail = settings?.primaryEmail || "infoogheavydutyac@gmail.com";
   // Horizontal, pure vector SVG logo variant for crisp HiDPI legibility on the solid white header
   const logo = "/images/og-logo-horizontal.svg";
   const catalogueUrl = settings?.pdf1Url || "/uploads/OG Heavy Duty-updated.pdf";

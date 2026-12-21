@@ -249,21 +249,6 @@ export default function CategoryModelTable({
             })}
           </tbody>
         </table>
-
-        {/* Technical Engineering Standard Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-600">
-          <div className="flex flex-wrap items-center gap-6">
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0f7ae0]" />
-              <span><strong>Coils:</strong> 100% Inner-Grooved Pure Copper</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0f7ae0]" />
-              <span><strong>Ambient Limit:</strong> Continuous Cooling up to 52°C</span>
-            </span>
-          </div>
-          <span className="text-slate-400 font-medium">BEE / Commercial Heavy-Duty Standard</span>
-        </div>
       </div>
 
       {/* ── Corporate Mobile Cards (< md) ── */}

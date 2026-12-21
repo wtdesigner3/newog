@@ -14,7 +14,7 @@ export default function MobileNavigation({
   navItems = PUBLIC_NAV_ITEMS,
   logoSrc = "/images/og-logo-horizontal.svg",
   contactPhone = "011-35727834",
-  contactEmail = "info@ogheavyduty.in",
+  contactEmail = "infoogheavydutyac@gmail.com",
   catalogueUrl = "/uploads/OG Heavy Duty-updated.pdf",
 }) {
   const { openQuoteModal } = useQuoteModal();

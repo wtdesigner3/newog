@@ -17,7 +17,7 @@ export default function PublicFooter({ settings = null }) {
   const mobilePhone = settings?.footerPhone || "+91 93199 77568";
   const rawDigits = (settings?.footerPhone || settings?.primaryPhone || "9319977568").replace(/\D/g, "");
   const whatsappPhone = rawDigits.startsWith("91") ? `+${rawDigits}` : `+91${rawDigits}`;
-  const primaryEmail = settings?.primaryEmail || "info@ogheavyduty.in";
+  const primaryEmail = settings?.primaryEmail || "infoogheavydutyac@gmail.com";
   const address =
     settings?.address || "D-14, Rajan Babu Road, Adarsh Nagar, New Delhi - 110033";
   const legacyLogoPaths = new Set([

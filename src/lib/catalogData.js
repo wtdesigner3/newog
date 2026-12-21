@@ -47,7 +47,6 @@ export const VERIFIED_CATEGORIES = [
       },
     ],
     features: [
-      "100% Inner-Grooved Pure Copper Coils",
       "Extreme High Ambient Cooling Tested up to 52°C",
       "Stabilizer-Free Operation (Wide Voltage Band)",
       "Dual Rotary Inverter & High-Torque Fixed Speed Options",
@@ -271,7 +270,6 @@ function normalizeProduct(p) {
     maxAmbient: "52°C Tropical",
     specs,
     features: [
-      "100% Inner-Grooved Pure Copper Coils",
       "Continuous Duty up to 52°C Tropical Ambient",
       "High-Torque Tropical Compressor",
       "Hydrophilic Blue Fin Protection",

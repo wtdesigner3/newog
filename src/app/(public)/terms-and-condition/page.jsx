@@ -74,7 +74,7 @@ export default function TermsAndConditionPage() {
         "@type": "ContactPoint",
         telephone: "011-35727834",
         contactType: "customer service",
-        email: "info@ogheavyduty.in",
+        email: "infoogheavydutyac@gmail.com",
       },
     },
     dateModified: "2026-11-02",
@@ -212,8 +212,8 @@ export default function TermsAndConditionPage() {
                     </p>
                     <p>
                       <span className="text-slate-500">Sales Email: </span>
-                      <a href="mailto:sales@ogheavyduty.in" className="font-semibold text-[#0f7ae0] hover:underline">
-                        sales@ogheavyduty.in
+                      <a href="mailto:infoogheavydutyac@gmail.com" className="font-semibold text-[#0f7ae0] hover:underline">
+                        infoogheavydutyac@gmail.com
                       </a>
                     </p>
                     <p>
@@ -394,8 +394,8 @@ export default function TermsAndConditionPage() {
                   <p><strong>Corporate &amp; Commercial Office:</strong> D-14, Rajan Babu Road, Adarsh Nagar, New Delhi – 110033, India</p>
                   <p><strong>Nearest Landmark:</strong> In close proximity to Dominos, Adarsh Nagar</p>
                   <p><strong>Helpline:</strong> 011-35727834 (Monday – Saturday: 10:00 AM – 7:00 PM)</p>
-                  <p><strong>Commercial Inquiries:</strong> <a href="mailto:sales@ogheavyduty.in" className="text-[#0f7ae0] underline">sales@ogheavyduty.in</a></p>
-                  <p><strong>General Support:</strong> <a href="mailto:info@ogheavyduty.in" className="text-[#0f7ae0] underline">info@ogheavyduty.in</a></p>
+                  <p><strong>Commercial Inquiries:</strong> <a href="mailto:infoogheavydutyac@gmail.com" className="text-[#0f7ae0] underline">infoogheavydutyac@gmail.com</a></p>
+                  <p><strong>General Support:</strong> <a href="mailto:infoogheavydutyac@gmail.com" className="text-[#0f7ae0] underline">infoogheavydutyac@gmail.com</a></p>
                 </div>
               </section>
 

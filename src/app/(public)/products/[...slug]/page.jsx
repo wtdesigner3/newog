@@ -330,37 +330,6 @@ async function renderSubcategoryView(
             initialFilter={activeTech}
           />
         </section>
-
-        {/* ── 3. TECHNICAL SIZING GUIDANCE CALLOUT ── */}
-        <section className="bg-[#0B132B] rounded-2xl p-6 sm:p-8 text-white border border-slate-800 shadow-md">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00D2FF] block mb-1">
-                Engineering Sizing Advisory
-              </span>
-              <h3 className="text-lg sm:text-xl font-bold font-heading text-white">
-                Require Custom Heat-Load Sizing or Institutional Tenders?
-              </h3>
-              <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl leading-relaxed">
-                Our application engineering team provides certified cooling load calculations (BEE / ISHRAE standard) for institutions, server rooms, and commercial establishments.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href="/contact"
-                className="px-5 py-2.5 rounded-lg bg-[#0f7ae0] hover:bg-[#0b63b8] text-white font-mono text-xs font-bold tracking-wider uppercase transition-colors shadow-xs active:scale-95"
-              >
-                Contact Application Engineer
-              </Link>
-              <a
-                href={`tel:${primaryPhone.replace(/\s+/g, "")}`}
-                className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-semibold border border-white/20 transition-colors"
-              >
-                Call {primaryPhone}
-              </a>
-            </div>
-          </div>
-        </section>
       </PageContainer>
     </div>
   );

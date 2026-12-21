@@ -104,7 +104,7 @@ export default function RootLayout({ children }) {
     description:
       "Manufacturer and supplier of heavy-duty air conditioners, commercial air conditioning systems, high-ambient window ACs, and inverter split units.",
     telephone: "011-35727834",
-    email: "info@ogheavyduty.in",
+    email: "infoogheavydutyac@gmail.com",
     address: {
       "@type": "PostalAddress",
       streetAddress: "D-14, Rajan Babu Road, Adarsh Nagar",

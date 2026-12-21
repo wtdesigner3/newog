@@ -159,7 +159,7 @@ export const DEFAULT_FAQS = [
     isVerified: true,
     question: "How do I schedule an installation, site survey, or preventive maintenance service?",
     answer:
-      "You can contact our customer service and technical support helpline at 011-35727834 or email us at info@ogheavyduty.in. You can also submit an online enquiry form, and a cooling technical consultant will respond within 24 business hours.",
+      "You can contact our customer service and technical support helpline at 011-35727834 or email us at infoogheavydutyac@gmail.com. You can also submit an online enquiry form, and a cooling technical consultant will respond within 24 business hours.",
     answerHtml:
       "<p>Contact our support helpline at 011-35727834, WhatsApp +91 93199 77568, or submit an inquiry via our contact form.</p>",
     relatedLink: {

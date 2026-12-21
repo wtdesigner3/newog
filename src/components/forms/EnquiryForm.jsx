@@ -188,7 +188,7 @@ export default function EnquiryForm({ initialProduct = "", initialType = "" }) {
         <div className="inline-flex items-center gap-2 p-3 bg-slate-50 rounded-xl text-xs text-slate-500 font-mono mb-8 border border-slate-100">
           <span>Priority Desk: 011-35727834</span>
           <span>•</span>
-          <span>sales@ogheavyduty.in</span>
+          <span>infoogheavydutyac@gmail.com</span>
         </div>
 
         <div>

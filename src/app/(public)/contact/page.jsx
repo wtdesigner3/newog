@@ -57,13 +57,18 @@ export default async function ContactPage() {
   }
 
   // Dynamic Corporate Data from database with verified fallbacks
-  const primaryPhone = settings?.primaryPhone || "011-35727834";
+  const primaryPhone = settings?.primaryPhone || contactCMS?.locations?.[0]?.phone || "011-35727834";
   const mobilePhone = settings?.footerPhone || "+91 93199 77568";
-  const primaryEmail = settings?.primaryEmail || "info@ogheavyduty.in";
-  const salesEmail = "sales@ogheavyduty.in";
+  const primaryEmail = settings?.primaryEmail || contactCMS?.locations?.[0]?.email || "infoogheavydutyac@gmail.com";
+  const locationEmail = contactCMS?.locations?.[0]?.email?.trim() || "";
+  const salesEmail = locationEmail && locationEmail !== primaryEmail ? locationEmail : "";
   const address = (settings?.address && settings.address !== "New Delhi, India")
     ? settings.address
     : (contactCMS?.locations?.[0]?.address || "D-14, Rajan Babu Road, Adarsh Nagar, New Delhi - 110033");
+  const rawMapInput = (contactCMS?.mapIframeUrl || "").trim();
+  const iframeSrcMatch = rawMapInput.match(/src=["']([^"']+)["']/i);
+  const mapEmbedUrl = (iframeSrcMatch ? iframeSrcMatch[1] : rawMapInput) ||
+    `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
   const workingHours = "Monday – Saturday: 10:00 AM – 7:30 PM";
   const sundayHours = "Sunday: 10:00 AM – 7:00 PM (Showroom Open)";
 
@@ -228,15 +233,17 @@ export default async function ContactPage() {
                           {primaryEmail}
                         </a>
                       </p>
-                      <p className="text-slate-600 mt-0.5 font-sans">
-                        <span className="text-slate-500 text-xs">Commercial / Sales: </span>
-                        <a
-                          href={`mailto:${salesEmail}`}
-                          className="font-semibold text-[#0f7ae0] hover:underline"
-                        >
-                          {salesEmail}
-                        </a>
-                      </p>
+                      {salesEmail && (
+                        <p className="text-slate-600 mt-0.5 font-sans">
+                          <span className="text-slate-500 text-xs">Commercial / Sales: </span>
+                          <a
+                            href={`mailto:${salesEmail}`}
+                            className="font-semibold text-[#0f7ae0] hover:underline"
+                          >
+                            {salesEmail}
+                          </a>
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -289,7 +296,7 @@ export default async function ContactPage() {
                     Location Map — Adarsh Nagar Showroom &amp; Office
                   </h3>
                   <p className="text-xs text-slate-500 font-sans mt-0.5">
-                    D-14, Rajan Babu Road, Adarsh Nagar, New Delhi - 110033
+                    {address}
                   </p>
                 </div>
               </div>
@@ -307,7 +314,7 @@ export default async function ContactPage() {
 
             <div className="w-full h-80 sm:h-96 rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200 shadow-inner">
               <iframe
-                src="https://maps.google.com/maps?q=D-14,+Rajan+Babu+Road,+Adarsh+Nagar,+New+Delhi+-+110033&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                src={mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

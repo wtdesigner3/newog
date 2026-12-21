@@ -156,7 +156,7 @@ export default async function AboutUsPage() {
         "url": "https://ogheavyduty.in",
         "logo": "https://ogheavyduty.in/images/og-logo.png",
         "telephone": "011-35727834",
-        "email": "info@ogheavyduty.in",
+        "email": "infoogheavydutyac@gmail.com",
         "founder": {
           "@type": "Person",
           "name": "Mr. Sanjay Kumar",
@@ -278,26 +278,6 @@ export default async function AboutUsPage() {
               {(() => {
                 const hasShort = Boolean(homeAbout?.short_description?.trim());
                 const hasFull = Boolean(homeAbout?.description?.trim());
-
-                if (hasShort && hasFull) {
-                  return (
-                    <div className="space-y-5">
-                      <div className="p-4.5 rounded-2xl bg-blue-50/70 border border-blue-200/80 text-slate-800 text-sm sm:text-base font-semibold leading-relaxed shadow-xs">
-                        {homeAbout.short_description}
-                      </div>
-                      {homeAbout.description.includes("<") && homeAbout.description.includes(">") ? (
-                        <div
-                          className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans prose prose-slate max-w-none space-y-4"
-                          dangerouslySetInnerHTML={{ __html: homeAbout.description }}
-                        />
-                      ) : (
-                        <div className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans space-y-4 whitespace-pre-line">
-                          {homeAbout.description}
-                        </div>
-                      )}
-                    </div>
-                  );
-                }
 
                 if (hasFull) {
                   return homeAbout.description.includes("<") && homeAbout.description.includes(">") ? (

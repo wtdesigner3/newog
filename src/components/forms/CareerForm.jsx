@@ -224,7 +224,7 @@ export default function CareerForm({ defaultPosition = "General Application" }) 
         </p>
 
         <div className="inline-flex items-center gap-2 p-3 bg-slate-50 rounded-xl text-xs text-slate-500 font-mono mb-8 border border-slate-100">
-          <span>HR Desk: hr@ogheavyduty.in</span>
+          <span>HR Desk: infoogheavydutyac@gmail.com</span>
           <span>•</span>
           <span>Adarsh Nagar, New Delhi</span>
         </div>

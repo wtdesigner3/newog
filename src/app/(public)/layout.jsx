@@ -109,7 +109,7 @@ export default async function PublicLayout({ children }) {
             "Our technical team is performing regular infrastructure enhancements. We will be back online shortly."}
         </p>
         <p className="text-xs text-slate-500">
-          Direct Inquiries: <a href="mailto:info@ogheavyduty.in" className="text-[#0f7ae0] underline">info@ogheavyduty.in</a> | 011-35727834
+          Direct Inquiries: <a href="mailto:infoogheavydutyac@gmail.com" className="text-[#0f7ae0] underline">infoogheavydutyac@gmail.com</a> | 011-35727834
         </p>
       </div>
     );

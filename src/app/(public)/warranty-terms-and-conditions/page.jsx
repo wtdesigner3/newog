@@ -74,7 +74,7 @@ export default function WarrantyTermsPage() {
         "@type": "ContactPoint",
         telephone: "011-35727834",
         contactType: "customer service",
-        email: "info@ogheavyduty.in",
+        email: "infoogheavydutyac@gmail.com",
       },
     },
     dateModified: "2026-11-04",
@@ -216,8 +216,8 @@ export default function WarrantyTermsPage() {
                     </p>
                     <p>
                       <span className="text-slate-500">Claims Email: </span>
-                      <a href="mailto:info@ogheavyduty.in" className="font-semibold text-[#0f7ae0] hover:underline">
-                        info@ogheavyduty.in
+                      <a href="mailto:infoogheavydutyac@gmail.com" className="font-semibold text-[#0f7ae0] hover:underline">
+                        infoogheavydutyac@gmail.com
                       </a>
                     </p>
                   </div>
@@ -434,7 +434,7 @@ export default function WarrantyTermsPage() {
                       <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
                         <span className="text-xs font-bold text-[#0f7ae0] block mb-1">Step 2: Log Complaint</span>
                         <p className="text-[11px] text-slate-600 leading-normal">
-                          Call 011-35727834 or email info@ogheavyduty.in detailing error codes or symptoms.
+                          Call 011-35727834 or email infoogheavydutyac@gmail.com detailing error codes or symptoms.
                         </p>
                       </div>
                       <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
@@ -513,7 +513,7 @@ export default function WarrantyTermsPage() {
                         Central Helpline: <a href="tel:011-35727834" className="font-bold text-slate-900 hover:text-[#0f7ae0]">011-35727834</a> | Mobile: <a href="tel:+919319977568" className="font-bold text-slate-900 hover:text-[#0f7ae0]">+91 93199 77568</a>
                       </p>
                       <p className="text-slate-600">
-                        Technical Service Email: <a href="mailto:info@ogheavyduty.in" className="font-semibold text-[#0f7ae0] hover:underline">info@ogheavyduty.in</a>
+                        Technical Service Email: <a href="mailto:infoogheavydutyac@gmail.com" className="font-semibold text-[#0f7ae0] hover:underline">infoogheavydutyac@gmail.com</a>
                       </p>
                       <p className="text-slate-500 text-[11px]">
                         Operating Hours: Monday – Saturday: 10:00 AM – 7:30 PM | Sunday: 10:00 AM – 7:00 PM

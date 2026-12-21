@@ -12,7 +12,7 @@ const GlobalSettingSchema = new mongoose.Schema({
     },
 
     // Contact Info
-    primaryEmail: { type: String, default: "info@ogheavyduty.in" },
+    primaryEmail: { type: String, default: "infoogheavydutyac@gmail.com" },
     primaryPhone: { type: String, default: "+91 93235 82341" },
     footerPhone: { type: String, default: "+91 98765 43210" },
     address: { type: String, default: "New Delhi, India" },

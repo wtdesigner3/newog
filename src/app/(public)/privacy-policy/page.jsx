@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
         "@type": "ContactPoint",
         telephone: "011-35727834",
         contactType: "customer service",
-        email: "info@ogheavyduty.in",
+        email: "infoogheavydutyac@gmail.com",
       },
     },
     dateModified: "2026-11-02",
@@ -212,8 +212,8 @@ export default function PrivacyPolicyPage() {
                     </p>
                     <p>
                       <span className="text-slate-500">Email: </span>
-                      <a href="mailto:info@ogheavyduty.in" className="font-semibold text-[#0f7ae0] hover:underline">
-                        info@ogheavyduty.in
+                      <a href="mailto:infoogheavydutyac@gmail.com" className="font-semibold text-[#0f7ae0] hover:underline">
+                        infoogheavydutyac@gmail.com
                       </a>
                     </p>
                     <p>
@@ -251,7 +251,7 @@ export default function PrivacyPolicyPage() {
                   <p className="font-bold text-slate-900">O.G. HEAVY DUTY</p>
                   <p>D-14, Rajan Babu Road, Adarsh Nagar, New Delhi – 110033, India</p>
                   <p className="mt-1">Nearest Landmark: In close proximity to Dominos, Adarsh Nagar</p>
-                  <p>Contact Phone: 011-35727834 | Email: info@ogheavyduty.in</p>
+                  <p>Contact Phone: 011-35727834 | Email: infoogheavydutyac@gmail.com</p>
                 </div>
                 <p className="text-sm leading-relaxed text-slate-600">
                   This Policy governs how we collect, process, manage, and safeguard information obtained through our public website, online contact forms, career submission portals, interactive AC sizing estimators, and technical resource downloads.
@@ -436,7 +436,7 @@ export default function PrivacyPolicyPage() {
                   <p><strong>Showroom & Office:</strong> D-14, Rajan Babu Road, Adarsh Nagar, New Delhi – 110033, India</p>
                   <p><strong>Nearest Landmark:</strong> Dominos, Adarsh Nagar</p>
                   <p><strong>Helpline:</strong> 011-35727834 (Monday – Saturday: 10:00 AM – 7:00 PM)</p>
-                  <p><strong>Email:</strong> <a href="mailto:info@ogheavyduty.in" className="text-[#0f7ae0] underline">info@ogheavyduty.in</a></p>
+                  <p><strong>Email:</strong> <a href="mailto:infoogheavydutyac@gmail.com" className="text-[#0f7ae0] underline">infoogheavydutyac@gmail.com</a></p>
                 </div>
                 <p className="text-xs text-slate-500">
                   We commit to acknowledging your grievance within 48 hours and resolving legitimate requests within 30 days of receipt, in accordance with applicable Indian statutory regulations.

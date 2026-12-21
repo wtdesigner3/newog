@@ -370,7 +370,7 @@ export default function ClientsPage() {
               </PrimaryButton>
 
               <a
-                href="mailto:sales@ogheavyduty.in"
+                href="mailto:infoogheavydutyac@gmail.com"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/30 text-white font-medium text-base hover:bg-white/10 transition-colors"
               >
                 <Mail size={18} />

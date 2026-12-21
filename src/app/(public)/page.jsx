@@ -53,7 +53,7 @@ const getBanners = cache(async () => {
           href: "/uploads/OG Heavy Duty-updated.pdf",
           isDownload: true,
         },
-        badge: d.alt || "100% Inner-Grooved Copper",
+        badge: d.alt || "",
       }));
     }
   } catch (err) {
@@ -290,7 +290,7 @@ export default async function HomePage(props) {
         "description":
           "Leading Indian manufacturer of commercial and industrial heavy-duty air conditioners engineered for severe high-ambient climates with 100% inner-grooved copper coils.",
         "telephone": "011-35727834",
-        "email": "info@ogheavyduty.in",
+        "email": "infoogheavydutyac@gmail.com",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "D-14, Rajan Babu Road, Adarsh Nagar",
