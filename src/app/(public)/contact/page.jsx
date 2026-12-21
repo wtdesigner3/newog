@@ -69,6 +69,12 @@ export default async function ContactPage() {
   const iframeSrcMatch = rawMapInput.match(/src=["']([^"']+)["']/i);
   const mapEmbedUrl = (iframeSrcMatch ? iframeSrcMatch[1] : rawMapInput) ||
     `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  const lngMatch = mapEmbedUrl.match(/!2d(-?\d+(?:\.\d+)?)/);
+  const latMatch = mapEmbedUrl.match(/!3d(-?\d+(?:\.\d+)?)/);
+  const mapDirectionsUrl =
+    latMatch && lngMatch
+      ? `https://www.google.com/maps/dir/?api=1&destination=${latMatch[1]},${lngMatch[1]}`
+      : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
   const workingHours = "Monday – Saturday: 10:00 AM – 7:30 PM";
   const sundayHours = "Sunday: 10:00 AM – 7:00 PM (Showroom Open)";
 
@@ -178,7 +184,7 @@ export default async function ContactPage() {
                       <p className="font-bold text-slate-900">Showroom &amp; Office Location</p>
                       <p className="text-slate-600 mt-0.5 leading-relaxed font-sans">{address}</p>
                       <a
-                        href={`https://maps.google.com/?q=${encodeURIComponent(address)}`}
+                        href={mapDirectionsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f7ae0] hover:text-[#0c68c2] hover:underline mt-2 transition"
@@ -302,7 +308,7 @@ export default async function ContactPage() {
               </div>
 
               <a
-                href={`https://maps.google.com/?q=${encodeURIComponent(address)}`}
+                href={mapDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f7ae0] hover:text-[#0c68c2] px-3.5 py-2 rounded-xl bg-blue-50/80 hover:bg-blue-100 border border-blue-200/80 transition shadow-2xs"

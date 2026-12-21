@@ -41,11 +41,10 @@ export default function PublicFooter({ settings = null }) {
   ];
 
   const productLinks = [
-    { label: "Domestic AC Range", href: "/products/domestic-ac" },
-    { label: "Light Commercial AC", href: "/products/light-commercial-ac" },
     { label: "Window Air Conditioners", href: "/products/domestic-ac/window-ac" },
     { label: "Split Air Conditioners", href: "/products/domestic-ac/split-ac" },
     { label: "Four Way Cassette AC", href: "/products/light-commercial-ac/four-way-cassette-ac" },
+    { label: "One-Way Cassette AC", href: "/products/light-commercial-ac/one-way-cassette-ac" },
     { label: "Ductable Air Conditioners", href: "/products/light-commercial-ac/ductable-ac" },
     { label: "Floor Standing / Tower AC", href: "/products/light-commercial-ac/floor-standing-ac" },
   ];
@@ -71,7 +70,7 @@ export default function PublicFooter({ settings = null }) {
             </Link>
 
             <p className="text-xs sm:text-[13px] text-white/90 leading-relaxed max-w-sm">
-              India&apos;s trusted manufacturer of commercial and high-ambient heavy-duty air conditioning systems. Engineered with 100% inner-grooved copper coils for severe 52°C tropical climates.
+              India&apos;s trusted manufacturer of commercial and high-ambient heavy-duty air conditioning systems, engineered for severe 52°C tropical climates.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">

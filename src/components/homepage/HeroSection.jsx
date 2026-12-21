@@ -159,8 +159,7 @@ export default function HeroSection({ initialSlide = 0, slides: propSlides }) {
                 priority={true}
                 unoptimized={true}
                 decoding="sync"
-                className={`object-cover object-center ${isActive ? "animate-kenburns" : "scale-100"
-                  }`}
+                className="object-cover object-center"
                 sizes="100vw"
               />
               {/* Subtle bottom-only gradient scrim so 85%+ of the image stays completely unobstructed */}
