@@ -163,7 +163,7 @@ export default function HeroSection({ initialSlide = 0, slides: propSlides }) {
                 sizes="100vw"
               />
               {/* Subtle bottom-only gradient scrim so 85%+ of the image stays completely unobstructed */}
-              <div alt="testing......." className="absolute inset-x-0 bottom-0 h-56 sm:h-64 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-56 sm:h-64 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
             </div>
           );
         })}
