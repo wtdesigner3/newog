@@ -263,6 +263,7 @@ export default async function BlogDetailPage({ params }) {
                     alt={post.title}
                     fill
                     priority
+                    unoptimized={true}
                     sizes="(max-width: 1024px) 100vw, 840px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-102"
                   />
@@ -277,64 +278,13 @@ export default async function BlogDetailPage({ params }) {
                 </div>
               )}
 
-              {/* 2. Article Metadata Strip */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-slate-600">
-                  <span className="inline-flex items-center gap-1.5 font-medium">
-                    <Calendar size={14} className="text-[#0f7ae0]" />
-                    <span>{post.publishedAt || "October 2026"}</span>
-                  </span>
-                  <span className="text-slate-300">•</span>
-                  <span className="inline-flex items-center gap-1.5 font-medium">
-                    <Clock size={14} className="text-[#0f7ae0]" />
-                    <span>{post.readTime || "5 min read"}</span>
-                  </span>
-                  <span className="text-slate-300">•</span>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-                    <ShieldCheck size={14} className="text-[#0f7ae0]" />
-                    <span>OG Technical Desk</span>
-                  </span>
-                </div>
-
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0f7ae0] bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full">
-                  Verified Technical Paper
-                </span>
-              </div>
-
-              {/* 3. Main Article Body Container */}
+              {/* 2. Main Article Body Container */}
               <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-2xs">
-                {/* Excerpt Lead Callout */}
-                {post.excerpt && (
-                  <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50/80 via-slate-50 to-transparent border-l-4 border-[#0f7ae0]">
-                    <p className="text-base sm:text-lg font-medium text-slate-800 leading-relaxed italic">
-                      &ldquo;{post.excerpt}&rdquo;
-                    </p>
-                  </div>
-                )}
-
                 {/* Rich HTML Body */}
                 <div
-                  className="prose prose-slate max-w-none prose-headings:font-heading prose-headings:font-bold prose-headings:text-slate-900 prose-headings:tracking-tight prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-p:text-slate-600 prose-p:leading-relaxed prose-p:mb-4 prose-strong:text-slate-900 prose-li:text-slate-600 prose-ul:my-4 prose-ul:space-y-2"
+                  className="blog-article-content max-w-none"
                   dangerouslySetInnerHTML={{ __html: post.content }}
                 />
-
-                {/* Topic Tags */}
-                {post.tags && post.tags.length > 0 && (
-                  <div className="mt-10 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-2 flex items-center gap-1.5">
-                      <Tag size={13} className="text-[#0f7ae0]" />
-                      <span>Related Topics:</span>
-                    </span>
-                    {post.tags.map((tag, i) => (
-                      <span
-                        key={i}
-                        className="text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-[#0f7ae0] text-slate-700 px-3 py-1 rounded-full border border-slate-200 transition-colors"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
 
                 {/* Bottom Navigation */}
                 <div className="mt-8 pt-6 border-t border-slate-200 flex items-center justify-start">
@@ -390,6 +340,7 @@ export default async function BlogDetailPage({ params }) {
                             src={rel.image || "/images/banner_ac_commercial.jpg"}
                             alt={rel.title}
                             fill
+                            unoptimized={true}
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
                             sizes="80px"
                           />
@@ -401,14 +352,6 @@ export default async function BlogDetailPage({ params }) {
                           <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#0f7ae0] transition-colors line-clamp-2 leading-snug">
                             {rel.title}
                           </h4>
-                          <div className="flex items-center gap-2 text-[10px] text-slate-400 mt-1">
-                            <span className="flex items-center gap-1">
-                              <Calendar size={10} className="text-[#0f7ae0]" />
-                              {rel.date}
-                            </span>
-                            <span>•</span>
-                            <span>{rel.readTime}</span>
-                          </div>
                         </div>
                       </Link>
                     ))}

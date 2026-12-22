@@ -204,19 +204,6 @@ export default async function BlogsPage() {
                 {/* Card Body */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    {/* Meta: Date & Read Time */}
-                    <div className="flex items-center gap-3 text-xs text-slate-500 mb-3">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar size={13} className="text-[#0f7ae0]" />
-                        <span>{post.date}</span>
-                      </span>
-                      <span>•</span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock size={13} className="text-slate-400" />
-                        <span>{post.readTime}</span>
-                      </span>
-                    </div>
-
                     {/* Title */}
                     <h3 className="text-base sm:text-lg font-bold font-heading text-slate-900 group-hover:text-[#0f7ae0] transition-colors line-clamp-2 leading-snug mb-2.5">
                       <Link href={`/blogs/${post.slug}`}>

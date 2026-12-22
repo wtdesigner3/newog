@@ -110,16 +110,16 @@ export default function ClienteleShowcase({ logos: propLogos, badge, title, subt
           {row1Logos.map((client, idx) => (
             <div
               key={`row1-${client.id}-${idx}`}
-              className="group bg-white rounded-2xl p-4 sm:p-5 flex items-center justify-center h-20 sm:h-24 w-44 sm:w-56 shrink-0 border border-slate-200/90 shadow-md hover:border-[#0f7ae0] hover:scale-105 hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 cursor-pointer"
+              className="group bg-white rounded-2xl p-3 sm:p-4 flex items-center justify-center h-28 sm:h-32 w-56 sm:w-68 shrink-0 border border-slate-200/90 shadow-md hover:border-[#0f7ae0] hover:scale-105 hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 cursor-pointer"
             >
               <div className="relative w-full h-full flex items-center justify-center">
                 <Image
                   src={client.image}
                   alt={client.name}
-                  width={140}
-                  height={80}
+                  width={220}
+                  height={110}
                   unoptimized={true}
-                  className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"
+                  className="max-h-22 sm:max-h-26 max-w-[90%] w-auto h-auto object-contain transition-transform group-hover:scale-105"
                 />
               </div>
             </div>
@@ -131,16 +131,16 @@ export default function ClienteleShowcase({ logos: propLogos, badge, title, subt
           {row2Logos.map((client, idx) => (
             <div
               key={`row2-${client.id}-${idx}`}
-              className="group bg-white rounded-2xl p-4 sm:p-5 flex items-center justify-center h-20 sm:h-24 w-44 sm:w-56 shrink-0 border border-slate-200/90 shadow-md hover:border-[#0f7ae0] hover:scale-105 hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 cursor-pointer"
+              className="group bg-white rounded-2xl p-3 sm:p-4 flex items-center justify-center h-28 sm:h-32 w-56 sm:w-68 shrink-0 border border-slate-200/90 shadow-md hover:border-[#0f7ae0] hover:scale-105 hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 cursor-pointer"
             >
               <div className="relative w-full h-full flex items-center justify-center">
                 <Image
                   src={client.image}
                   alt={client.name}
-                  width={140}
-                  height={80}
+                  width={220}
+                  height={110}
                   unoptimized={true}
-                  className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"
+                  className="max-h-22 sm:max-h-26 max-w-[90%] w-auto h-auto object-contain transition-transform group-hover:scale-105"
                 />
               </div>
             </div>

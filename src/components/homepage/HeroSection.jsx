@@ -103,11 +103,11 @@ export default function HeroSection({ initialSlide = 0, slides: propSlides }) {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
 
-  // Continuous autorun: auto-advances every 5 seconds (5000ms)
+  // Continuous autorun: auto-advances every 8 seconds (8000ms)
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 5000);
+    }, 8000);
 
     return () => clearInterval(timer);
   }, [currentSlide, totalSlides]);

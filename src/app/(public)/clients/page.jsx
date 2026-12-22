@@ -302,24 +302,24 @@ export default function ClientsPage() {
                   </div>
 
                   {/* Logo Cards Grid - Colorful by Default (No Grayscale / No Dark Filter) */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-5">
                     {sector.clients.map((client, idx) => (
                       <div
                         key={idx}
-                        className="group bg-white rounded-xl border border-slate-200/90 p-4 flex flex-col items-center justify-center aspect-[4/3] hover:border-[#0f7ae0] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 text-center cursor-default"
+                        className="group bg-white rounded-xl border border-slate-200/90 p-3 sm:p-4 flex flex-col items-center justify-center aspect-[4/3] hover:border-[#0f7ae0] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 text-center cursor-default"
                         title={client.name}
                       >
-                        <div className="relative w-full h-16 flex items-center justify-center mb-2">
+                        <div className="relative w-full h-28 sm:h-32 flex items-center justify-center mb-2">
                           <Image
                             src={client.image}
                             alt={client.name}
-                            width={140}
-                            height={70}
+                            width={260}
+                            height={150}
                             unoptimized={true}
-                            className="max-h-14 w-auto object-contain transition-all duration-200 group-hover:scale-105"
+                            className="max-h-26 sm:max-h-30 max-w-[92%] w-auto object-contain transition-all duration-200 group-hover:scale-105"
                           />
                         </div>
-                        <p className="text-[11px] font-semibold text-slate-700 line-clamp-1 group-hover:text-[#0f7ae0] transition-colors">
+                        <p className="text-xs font-semibold text-slate-700 line-clamp-1 group-hover:text-[#0f7ae0] transition-colors">
                           {client.name}
                         </p>
                       </div>
