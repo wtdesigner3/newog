@@ -76,7 +76,7 @@ export default async function ContactPage() {
       ? `https://www.google.com/maps/dir/?api=1&destination=${latMatch[1]},${lngMatch[1]}`
       : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
   const workingHours = "Monday – Saturday: 10:00 AM – 7:30 PM";
-  const sundayHours = "Sunday: 10:00 AM – 7:00 PM (Showroom Open)";
+  const sundayHours = "Sunday: Closed";
 
   const contactPageSchema = {
     "@context": "https://schema.org",
@@ -107,12 +107,6 @@ export default async function ContactPage() {
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
           opens: "10:00",
           closes: "19:30",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Sunday"],
-          opens: "10:00",
-          closes: "19:00",
         },
       ],
     },
